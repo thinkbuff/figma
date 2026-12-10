@@ -45,13 +45,35 @@ export function getNodePageBounds(node: SceneNode): ViewportRect | null {
   }
 
   if ('absoluteTransform' in node && Array.isArray(node.absoluteTransform)) {
-    const tx = node.absoluteTransform[0]?.[2];
-    const ty = node.absoluteTransform[1]?.[2];
-    if (isFiniteNumber(tx) && isFiniteNumber(ty)) {
-      return { x: tx, y: ty, width, height };
+    const row0 = node.absoluteTransform[0];
+    const row1 = node.absoluteTransform[1];
+    const a = row0?.[0];
+    const b = row0?.[1];
+    const tx = row0?.[2];
+    const c = row1?.[0];
+    const d = row1?.[1];
+    const ty = row1?.[2];
+    if (
+      isFiniteNumber(a) &&
+      isFiniteNumber(b) &&
+      isFiniteNumber(tx) &&
+      isFiniteNumber(c) &&
+      isFiniteNumber(d) &&
+      isFiniteNumber(ty)
+    ) {
+      const xs = [tx, a * width + tx, b * height + tx, a * width + b * height + tx];
+      const ys = [ty, c * width + ty, d * height + ty, c * width + d * height + ty];
+      const minX = Math.min(...xs);
+      const maxX = Math.max(...xs);
+      const minY = Math.min(...ys);
+      const maxY = Math.max(...ys);
+
+      return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
     }
   }
 
+  // Translation-only best-effort fallback when neither absoluteBoundingBox nor
+  // absoluteTransform is available.
   let x = 0;
   let y = 0;
   let hasCoordinate = false;

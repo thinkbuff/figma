@@ -36,7 +36,8 @@ consumer plugin UI
 | Theme | `packages/theme` | Only place that knows token values. Exposes CSS variables and the **Utility contract**; no React. |
 | **Core component** | One per Design file component set (Button, Checkbox, Tabs, …) | Appearance and variant/size/state model mirror the component set. Built on a Base UI primitive when one exists. |
 | **Pattern component** | Editor-specific compositions with no set of their own (e.g. value-field) | Built from Core components and theme utilities; matched against the screens that use it. |
-| Internal | `src/utils`, `src/icons`, shared class modules such as `components/menu` | Not a component; not exported as a subpath. |
+| Supporting | `src/icons`, `src/utils`, `src/components` barrel | Public convenience subpaths (`./icons`, `./utils`, `./components`) alongside per-component subpaths. |
+| Internal | Shared internal modules such as `components/menu` | Not a component; not exported as a subpath. |
 
 Dependency rules: Pattern → Core is allowed, Core → Pattern is not; a component
 imports another component only through its `index.ts`; nothing in

@@ -90,7 +90,7 @@ describe('loadFontsAsync', () => {
     });
   });
 
-  it('supports custom fontStyles via options', async () => {
+  it('supports custom fontStyles via options and legacy array argument', async () => {
     const { loadFontAsync } = stubFigma();
     const node = makeTextNode({
       fontName: { family: 'MissingSans', style: 'DisplayBook' },
@@ -102,5 +102,15 @@ describe('loadFontsAsync', () => {
 
     expect(loadFontAsync).toHaveBeenCalledWith({ family: 'Inter', style: 'DisplayBook' });
     expect(node.fontName).toEqual({ family: 'Inter', style: 'DisplayBook' });
+
+    const legacyNode = makeTextNode({
+      fontName: { family: 'MissingSans', style: 'DisplayBook' },
+      hasMissingFont: true,
+      getRangeAllFontNames: () => [{ family: 'MissingSans', style: 'DisplayBook' }],
+    });
+
+    await loadFontsAsync(legacyNode, ['DisplayBook']);
+
+    expect(legacyNode.fontName).toEqual({ family: 'Inter', style: 'DisplayBook' });
   });
 });

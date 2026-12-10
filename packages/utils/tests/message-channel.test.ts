@@ -389,20 +389,28 @@ describe('lifecycle', () => {
     expect(h2).not.toHaveBeenCalled();
   });
 
-  it("removeAllMessageListeners(type) clears only that type's handlers", () => {
+  it("removeAllMessageListeners(type) clears only that type's handlers (including keyed)", () => {
     const channel = createMessageChannel();
     const h1 = vi.fn<() => void>();
+    const h1Keyed = vi.fn<() => void>();
     const h2 = vi.fn<() => void>();
+    const h2Keyed = vi.fn<() => void>();
 
     channel.onMessage('ping', h1);
-    channel.onMessage('pong', h2);
+    channel.onMessage('ping', h1Keyed, { key: 'req-1' });
+    channel.onMessage('ping2', h2);
+    channel.onMessage('ping2', h2Keyed, { key: 'req-1' });
 
     channel.removeAllMessageListeners('ping');
 
     dispatch({ type: 'ping' });
-    dispatch({ type: 'pong' });
+    dispatch({ type: 'ping', key: 'req-1' });
+    dispatch({ type: 'ping2' });
+    dispatch({ type: 'ping2', key: 'req-1' });
 
     expect(h1).not.toHaveBeenCalled();
+    expect(h1Keyed).not.toHaveBeenCalled();
     expect(h2).toHaveBeenCalledOnce();
+    expect(h2Keyed).toHaveBeenCalledOnce();
   });
 });

@@ -54,7 +54,18 @@ export type LoadFontsAsyncOptions = {
  *
  * @returns A promise that resolves when the required fonts are loaded.
  */
-export async function loadFontsAsync(node: TextNode, options: LoadFontsAsyncOptions = {}): Promise<void> {
+export async function loadFontsAsync(node: TextNode, options?: LoadFontsAsyncOptions): Promise<void>;
+/**
+ * @deprecated Pass `{ fontStyles }` in the options object instead of a bare array.
+ */
+export async function loadFontsAsync(node: TextNode, fontStyles: string[]): Promise<void>;
+export async function loadFontsAsync(
+  node: TextNode,
+  optionsOrFontStyles: LoadFontsAsyncOptions | string[] = {},
+): Promise<void> {
+  const options: LoadFontsAsyncOptions = Array.isArray(optionsOrFontStyles)
+    ? { fontStyles: optionsOrFontStyles }
+    : optionsOrFontStyles;
   const { fontStyles = [], loadFont = (font) => figma.loadFontAsync(font), onFallback } = options;
 
   const fontsToLoad: FontName[] = [];

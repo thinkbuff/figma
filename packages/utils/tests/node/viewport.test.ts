@@ -36,6 +36,30 @@ describe('viewport helpers', () => {
     expect(getNodePageBounds(child)).toEqual({ x: 105, y: 206, width: 20, height: 10 });
   });
 
+  it('computes axis-aligned bounds from rotated and scaled absoluteTransform matrices', () => {
+    const rotated90 = {
+      type: 'RECTANGLE',
+      width: 40,
+      height: 30,
+      absoluteTransform: [
+        [0, -1, 10],
+        [1, 0, 20],
+      ],
+    } as unknown as SceneNode;
+    expect(getNodePageBounds(rotated90)).toEqual({ x: -20, y: 20, width: 30, height: 40 });
+
+    const scaled = {
+      type: 'RECTANGLE',
+      width: 40,
+      height: 30,
+      absoluteTransform: [
+        [2, 0, 5],
+        [0, 3, 10],
+      ],
+    } as unknown as SceneNode;
+    expect(getNodePageBounds(scaled)).toEqual({ x: 5, y: 10, width: 80, height: 90 });
+  });
+
   it('checks containment accurately', () => {
     const bounds = { x: 0, y: 0, width: 500, height: 500 };
     expect(isRectWithinBounds({ x: 10, y: 10, width: 100, height: 100 }, bounds)).toBe(true);

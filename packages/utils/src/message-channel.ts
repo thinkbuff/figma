@@ -63,6 +63,9 @@ export function createMessageChannel<MessageEvents extends Record<string, unknow
             return;
           }
 
+          // Intentional request/response asymmetry: sandbox handlers usually register
+          // once without a key and receive keyed requests, whereas browser listeners
+          // strictly match `type::key` so concurrent responses never crosstalk.
           const keyedEvent = message.key ? getEventNameWithKey(message.type, message.key) : message.type;
           const targetEvent = message.key && emitter.listenerCount(keyedEvent) > 0 ? keyedEvent : message.type;
           emitter.emit(targetEvent, message);
@@ -193,7 +196,19 @@ export function createMessageChannel<MessageEvents extends Record<string, unknow
      * @param type - The type of the message event. If not provided, all listeners will be removed.
      */
     removeAllMessageListeners<T extends MessageEventTypes<MessageEvents>>(type?: T) {
+      if (type === undefined) {
+        emitter.removeAllListeners();
+
+        return;
+      }
+
+      const prefix = `${type.toString()}::`;
       emitter.removeAllListeners(type);
+      for (const eventName of emitter.eventNames()) {
+        if (typeof eventName === 'string' && eventName.startsWith(prefix)) {
+          emitter.removeAllListeners(eventName);
+        }
+      }
     },
     /**
      * Detaches the underlying host (`window` or `figma.ui`) listener and clears all handlers.

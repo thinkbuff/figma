@@ -16,7 +16,7 @@ Per-component design audits live in `docs/audit/` (gitignored, local only).
 ## Verify
 
 - `pnpm test` — unit + browser tests.
-- `pnpm test:visual` — pixel-exact screenshot suite (207 baselines). CI does not
+- `pnpm test:visual` — pixel-exact screenshot suite (620 baselines). CI does not
   run it; always run locally before finishing UI work.
 - `pnpm typecheck`, `pnpm check`, `pnpm build`.
 - `pnpm deps` — taze interactive dependency updates (`-r -I -l`).
@@ -82,8 +82,8 @@ Per-component design audits live in `docs/audit/` (gitignored, local only).
 
 ## Commits
 
-- Conventional Commits (commitlint enforced); pre-commit runs `vp check --fix`
-  on staged files.
+- Conventional Commits (commitlint enforced); pre-commit runs
+  `vp check --fix --deny-warnings` on staged files.
 - File names are kebab-case (`unicorn/filename-case` is an error); conventional
   uppercase files like `README.md` and `AGENTS.md` are the exception.
 - Do not kill listeners on dev ports (Storybook uses 6006) you did not start.
