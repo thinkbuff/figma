@@ -173,14 +173,21 @@ reuse Core components or their exported variants instead of copying classes.
 
 - The three packages are versioned in lockstep and released together with
   changelogen (`pnpm release`). No changesets.
-- Releasing: `pnpm release` drafts the changelog and bumps versions; review,
-  commit, push, then tag `vX.Y.Z` and push the tag — the tag is the only
-  release trigger. `.github/workflows/release.yml` verifies the tag equals the
-  root package version, reruns check/typecheck/test/build, publishes all
-  packages to npm with provenance via trusted publishing (OIDC, no stored
-  token), and creates the GitHub release.
-- The Storybook + playground site (`pnpm pages:build`) deploys to GitHub Pages
-  on pushes to `main` via `.github/workflows/pages.yml` — the site tracks
+- Releasing: `pnpm release` (runs `scripts/release.ts`) checks the working tree
+  is clean, runs `changelogen` to bump versions and update `CHANGELOG.md`, syncs
+  all workspace `package.json` versions, and creates the local
+  `chore(release): vX.Y.Z` commit and `vX.Y.Z` tag (pass `--no-commit` to edit
+  `CHANGELOG.md` before committing). Confirm `pnpm test:visual` if UI changed,
+  then run `git push --follow-tags` — the pushed `v*` tag is the only release
+  trigger. `.github/workflows/release.yml` verifies every workspace package
+  version and the `CHANGELOG.md` section match the tag, runs the shared
+  `.github/actions/verify` action, publishes all packages to npm with provenance
+  via trusted publishing (OIDC, no stored token; prerelease tags like
+  `v0.2.0-rc.1` publish under their prerelease dist-tag and mark the GitHub
+  release as prerelease), and creates the GitHub release.
+- The Storybook + playground site (`pnpm pages:build`) is checked on PRs in
+  `.github/workflows/ci.yml` and deploys to GitHub Pages on pushes to `main`
+  touching site inputs via `.github/workflows/pages.yml` — the site tracks
   latest `main`, not the latest release.
 - Public API: `--figma-*` variable names, Utility contract class names,
   component props and compound parts, and subpath exports.

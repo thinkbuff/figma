@@ -19,12 +19,12 @@ if (command === 'build' || command === 'preview') {
 if (command === 'preview' || command === 'serve') {
   serve();
 } else if (command !== 'build') {
-  console.error('usage: tsx scripts/pages.ts <build|preview|serve>');
+  console.error('usage: vpx scripts/pages.ts <build|preview|serve>');
   process.exit(1);
 }
 
 function build() {
-  run('pnpm', ['build']);
+  run('pnpm', ['-F', 'playground...', 'build']);
   rmSync(site, { recursive: true, force: true });
   mkdirSync(app, { recursive: true });
   run('pnpm', [

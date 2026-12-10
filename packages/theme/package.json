@@ -60,7 +60,6 @@
     "build": "pnpm generate:css && vp pack",
     "generate:css": "vpx src/theme/generate-css-files.ts",
     "typecheck": "tsc --noEmit",
-    "release": "changelogen --bump --no-output",
     "prepublishOnly": "pnpm build",
     "test": "vitest run",
     "tokens:import": "vpx scripts/tokens-import.ts"

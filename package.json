@@ -14,7 +14,7 @@
     "fmt:check": "vp fmt --check",
     "deps": "taze -r -I -l",
     "check": "vp check --deny-warnings",
-    "typecheck": "pnpm run -r typecheck",
+    "typecheck": "pnpm run -r typecheck && tsc -p scripts/tsconfig.json --noEmit",
     "build": "pnpm run -r build",
     "test": "pnpm -r test",
     "test:visual": "pnpm -F @thinkbuff/figma-react test:visual",
@@ -25,7 +25,7 @@
     "pages:serve": "vpx scripts/pages.ts serve",
     "storybook": "pnpm -F @thinkbuff/figma-react storybook",
     "playground": "pnpm -F playground dev",
-    "release": "changelogen --release --no-commit --no-tag --no-github && vpx scripts/update-version.ts",
+    "release": "vpx scripts/release.ts",
     "postinstall": "pnpm -F @thinkbuff/figma-theme build",
     "prepare": "vp config",
     "tokens:import": "pnpm -F @thinkbuff/figma-theme tokens:import"
