@@ -1,7 +1,8 @@
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { createRef } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { Input, InputSlot } from '~/components/input/input';
 
@@ -47,9 +48,7 @@ describe('Input', () => {
       />,
     );
 
-    await expect
-      .element(page.getByRole('textbox', { name: 'Name' }))
-      .toHaveAttribute('aria-invalid', 'true');
+    await expect.element(page.getByRole('textbox', { name: 'Name' })).toHaveAttribute('aria-invalid', 'true');
   });
 
   it('forwards ref to the input element', async () => {

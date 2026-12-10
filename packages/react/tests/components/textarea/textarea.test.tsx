@@ -1,7 +1,8 @@
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { createRef } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { Textarea } from '~/components/textarea/textarea';
 
@@ -47,9 +48,7 @@ describe('Textarea', () => {
       />,
     );
 
-    await expect
-      .element(page.getByRole('textbox', { name: 'Bio' }))
-      .toHaveAttribute('aria-invalid', 'true');
+    await expect.element(page.getByRole('textbox', { name: 'Bio' })).toHaveAttribute('aria-invalid', 'true');
   });
 
   it('forwards ref to the textarea element', async () => {

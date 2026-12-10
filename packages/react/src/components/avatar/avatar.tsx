@@ -72,6 +72,7 @@ function Avatar({
   ) : (
     (children ?? name?.charAt(0).toUpperCase() ?? '')
   );
+
   return (
     <span
       ref={ref}
@@ -81,11 +82,7 @@ function Avatar({
       className={cn(
         'inline-flex select-none items-center justify-center overflow-hidden leading-none',
         sizes[size],
-        shape === 'circle'
-          ? 'rounded-full'
-          : size === 'small'
-            ? 'rounded-figma-sm'
-            : 'rounded-figma-md',
+        shape === 'circle' ? 'rounded-full' : size === 'small' ? 'rounded-figma-sm' : 'rounded-figma-md',
         !src && (disabled ? 'bg-figma-tertiary text-figma' : palette[color]),
         className,
       )}

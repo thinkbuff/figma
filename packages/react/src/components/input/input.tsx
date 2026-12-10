@@ -14,8 +14,7 @@ const InputContext = createContext<{
   invalid: false,
 });
 
-interface InputProps
-  extends Omit<React.ComponentPropsWithRef<'input'>, 'size'>, InputVariantsProps {
+interface InputProps extends Omit<React.ComponentPropsWithRef<'input'>, 'size'>, InputVariantsProps {
   invalid?: boolean;
   disabled?: boolean;
   /**
@@ -31,10 +30,7 @@ interface InputProps
   /**
    * Props passed down to the root element of the Input component
    */
-  wrapperProps?: Omit<
-    React.DetailedHTMLProps<React.LabelHTMLAttributes<HTMLLabelElement>, HTMLLabelElement>,
-    'ref'
-  > &
+  wrapperProps?: Omit<React.DetailedHTMLProps<React.LabelHTMLAttributes<HTMLLabelElement>, HTMLLabelElement>, 'ref'> &
     React.DataHTMLAttributes<HTMLLabelElement>;
 }
 
@@ -51,6 +47,7 @@ function Input({
   ...props
 }: InputProps) {
   const selectOnClickProps = useSelectOnInputClick();
+
   return (
     <InputContext.Provider value={{ disabled, invalid, size }}>
       <label
@@ -102,6 +99,7 @@ interface InputSlotProps extends React.ComponentPropsWithRef<'div'> {
 function InputSlot({ className, side = 'left', ref, ...props }: InputSlotProps) {
   const { disabled, invalid, size } = useContext(InputContext);
   const large = size === 'large';
+
   return (
     <div
       ref={ref}

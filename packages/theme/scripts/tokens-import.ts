@@ -66,10 +66,12 @@ function resolvePath(root: DtcgNode, dotPath: string): DtcgNode | DtcgLeaf | und
         break;
       }
     }
+
     if (!matched) {
       return undefined;
     }
   }
+
   return node;
 }
 
@@ -79,13 +81,16 @@ function resolveValue(root: DtcgNode, value: unknown, seen = new Set<string>()):
     if (seen.has(ref)) {
       throw new Error(`Circular alias: ${ref}`);
     }
+
     seen.add(ref);
     const target = resolvePath(root, ref);
     if (!target || !isLeaf(target)) {
       throw new Error(`Unresolved alias: {${ref}} (from ${JSON.stringify(seen)})`);
     }
+
     return resolveValue(root, target.$value, seen);
   }
+
   return value;
 }
 
@@ -107,34 +112,43 @@ function normalizeColor(value: unknown, context: string): string {
           .map((digit) => digit + digit)
           .join('');
       }
+
       if (digits.length === 8 && digits.endsWith('ff')) {
         digits = digits.slice(0, 6);
       }
+
       if (digits.length === 6 || digits.length === 8) {
         return `#${digits}`;
       }
     }
+
     const rgb = /^rgba?\(([^)]+)\)$/.exec(hex);
     if (rgb) {
       const [r, g, b, a] = rgb[1].split(',').map((part) => parseFloat(part));
       const alpha = Number.isNaN(a) ? 1 : a;
       const hex6 = `#${componentToHex(r / 255)}${componentToHex(g / 255)}${componentToHex(b / 255)}`;
+
       return alpha >= 1 ? hex6 : `${hex6}${componentToHex(alpha)}`;
     }
+
     throw new Error(`Unsupported color string "${value}" at ${context}`);
   }
+
   if (typeof value === 'object' && value !== null) {
     const object = value as Record<string, unknown>;
     if (Array.isArray(object.components)) {
       const [r, g, b] = object.components as number[];
       const alpha = typeof object.alpha === 'number' ? object.alpha : 1;
       const hex6 = `#${componentToHex(r)}${componentToHex(g)}${componentToHex(b)}`;
+
       return alpha >= 1 ? hex6 : `${hex6}${componentToHex(alpha)}`;
     }
+
     if (typeof object.hex === 'string') {
       return normalizeColor(object.hex, context);
     }
   }
+
   throw new Error(`Unsupported color value at ${context}: ${JSON.stringify(value)}`);
 }
 
@@ -160,24 +174,23 @@ function importColorFile(root: DtcgNode) {
         if (isExcludedColorPath(joined)) {
           continue;
         }
+
         const web = child.$extensions?.['com.figma.codeSyntax']?.WEB ?? '';
         const match = /^var\(--color-([a-zA-Z0-9-]+)\)$/.exec(web);
         if (!match) {
           continue; // primitives (var(--ramp-*)) and unbound tokens: alias resolution only
         }
+
         const name = match[1];
         const value = normalizeColor(resolveValue(root, child.$value), joined);
         const description =
-          typeof child.$description === 'string' && child.$description.trim()
-            ? child.$description
-            : undefined;
+          typeof child.$description === 'string' && child.$description.trim() ? child.$description : undefined;
         const existing = published[name];
         if (existing) {
           if (existing.value !== value) {
-            throw new Error(
-              `Conflicting values for --color-${name}: ${existing.value} vs ${value} (${joined})`,
-            );
+            throw new Error(`Conflicting values for --color-${name}: ${existing.value} vs ${value} (${joined})`);
           }
+
           if (!existing.description && description) {
             existing.description = description;
           }
@@ -191,6 +204,7 @@ function importColorFile(root: DtcgNode) {
   }
 
   walk(root, []);
+
   return Object.fromEntries(Object.entries(published).sort(([a], [b]) => a.localeCompare(b)));
 }
 
@@ -199,12 +213,14 @@ function numberValue(root: DtcgNode, value: unknown, context: string): number {
   if (typeof resolved === 'number') {
     return resolved;
   }
+
   if (typeof resolved === 'object' && resolved !== null) {
     const object = resolved as { value?: unknown };
     if (typeof object.value === 'number') {
       return object.value;
     }
   }
+
   throw new Error(`Expected a number at ${context}, got ${JSON.stringify(resolved)}`);
 }
 
@@ -235,6 +251,7 @@ function importSizingFile(root: DtcgNode) {
   }
 
   walk(root, []);
+
   return { space, radius };
 }
 
@@ -243,10 +260,8 @@ const TYPOGRAPHY_GROUPS = ['body', 'heading'] as const;
 function importTypographyFile(root: DtcgNode) {
   const family: Record<string, string> = {};
   const weight: Record<string, number> = {};
-  const styles: Record<
-    string,
-    { fontSize: number; lineHeight: number; letterSpacing: number; fontWeight: number }
-  > = {};
+  const styles: Record<string, { fontSize: number; lineHeight: number; letterSpacing: number; fontWeight: number }> =
+    {};
 
   const font = root.font as DtcgNode | undefined;
   for (const [key, child] of children((font?.family ?? {}) as DtcgNode)) {
@@ -255,6 +270,7 @@ function importTypographyFile(root: DtcgNode) {
       family[key] = resolved;
     }
   }
+
   for (const [key, child] of children((font?.weight ?? {}) as DtcgNode)) {
     if (isLeaf(child)) {
       weight[key] = numberValue(root, child.$value, `font/weight/${key}`);
@@ -267,6 +283,7 @@ function importTypographyFile(root: DtcgNode) {
       if (!isLeaf(leaf)) {
         throw new Error(`Style ${styleKey} is missing ${property}`);
       }
+
       return leaf.$value;
     }
     const fontSize = numberValue(root, read('fontSize'), styleKey);
@@ -285,6 +302,7 @@ function importTypographyFile(root: DtcgNode) {
     } else {
       throw new Error(`Style ${styleKey} has non-numeric letterSpacing`);
     }
+
     styles[styleKey] = {
       fontSize,
       lineHeight,
@@ -298,6 +316,7 @@ function importTypographyFile(root: DtcgNode) {
     if (!groupNode) {
       continue;
     }
+
     for (const [size, sizeNode] of children(groupNode)) {
       collectStyle(sizeNode, `${group}-${size}`);
       const strong = sizeNode.strong as DtcgNode | undefined;
@@ -321,6 +340,7 @@ async function collectExportFiles(directory: string): Promise<string[]> {
       files.push(fullPath);
     }
   }
+
   return files.sort();
 }
 
@@ -338,6 +358,7 @@ async function main() {
   if (!directory) {
     throw new Error('Usage: pnpm tokens:import <dir>');
   }
+
   const files = await collectExportFiles(path.resolve(directory));
   if (files.length === 0) {
     throw new Error(`No *.tokens.json files found in ${directory}`);
@@ -350,6 +371,7 @@ async function main() {
     if (!mode) {
       throw new Error(`${path.basename(file)}: missing $extensions["com.figma.modeName"]`);
     }
+
     if (COLOR_MODE_FILES[mode]) {
       await writeTokenFile(COLOR_MODE_FILES[mode], importColorFile(root));
     } else if (mode === 'Default') {
@@ -362,8 +384,7 @@ async function main() {
   }
 }
 
-const invokedAsScript =
-  process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+const invokedAsScript = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 
 if (invokedAsScript) {
   await main();

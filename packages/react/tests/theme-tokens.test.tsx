@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
+
 import { render } from 'vitest-browser-react';
 
 describe('UI3 theme tokens', () => {
@@ -37,9 +38,7 @@ describe('UI3 theme tokens', () => {
       />,
     );
 
-    const style = getComputedStyle(
-      container.querySelector<HTMLElement>('[data-testid="heading"]')!,
-    );
+    const style = getComputedStyle(container.querySelector<HTMLElement>('[data-testid="heading"]')!);
 
     expect(style.fontSize).toBe('15px');
     expect(style.lineHeight).toBe('25px');

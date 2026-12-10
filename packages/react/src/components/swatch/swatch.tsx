@@ -39,6 +39,7 @@ function Swatch({
   ...props
 }: SwatchProps) {
   const circle = shape === 'circle';
+
   return (
     <span
       ref={ref}

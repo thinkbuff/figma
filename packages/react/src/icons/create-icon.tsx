@@ -57,6 +57,7 @@ function createIcon(options: IconOptions) {
   }
 
   Icon.displayName = displayName ?? 'Icon';
+
   return Icon;
 }
 

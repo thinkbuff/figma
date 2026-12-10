@@ -21,27 +21,24 @@ const meta = {
   render: function Render(args) {
     const { open: _, ...props } = args;
     const [{ open }, updateArgs] = useArgs();
+
     return (
       <AlertDialog.Root
         open={open}
         onOpenChange={(value) => updateArgs({ open: value })}
       >
-        <AlertDialog.Trigger
-          render={<Button variant="secondary-destructive">Delete account</Button>}
-        />
+        <AlertDialog.Trigger render={<Button variant="secondary-destructive">Delete account</Button>} />
         <AlertDialog.Content {...props}>
           <AlertDialog.Header>
             <AlertDialog.Title>Are you absolutely sure?</AlertDialog.Title>
           </AlertDialog.Header>
           <AlertDialog.Description>
-            This action cannot be undone. This will permanently delete your account and remove your
-            data from our servers.
+            This action cannot be undone. This will permanently delete your account and remove your data from our
+            servers.
           </AlertDialog.Description>
           <AlertDialog.Footer className="justify-end gap-2">
             <AlertDialog.Cancel render={<Button variant="secondary">Cancel</Button>} />
-            <AlertDialog.Action
-              render={<Button variant="destructive">Yes, delete account</Button>}
-            />
+            <AlertDialog.Action render={<Button variant="destructive">Yes, delete account</Button>} />
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>

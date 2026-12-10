@@ -35,9 +35,7 @@ function AlertDialogOverlay({
 
 AlertDialogOverlay.displayName = 'AlertDialogOverlay';
 
-interface AlertDialogContentProps extends React.ComponentPropsWithRef<
-  typeof AlertDialogPrimitive.Popup
-> {
+interface AlertDialogContentProps extends React.ComponentPropsWithRef<typeof AlertDialogPrimitive.Popup> {
   container?: React.ComponentProps<typeof AlertDialogPrimitive.Portal>['container'];
 }
 
@@ -79,12 +77,7 @@ function AlertDialogContent({ className, container, ref, ...props }: AlertDialog
 
 AlertDialogContent.displayName = 'AlertDialogContent';
 
-function AlertDialogHeader({
-  className,
-  children,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<'div'>) {
+function AlertDialogHeader({ className, children, ref, ...props }: React.ComponentPropsWithRef<'div'>) {
   return (
     <div
       ref={ref}
@@ -98,12 +91,7 @@ function AlertDialogHeader({
 
 AlertDialogHeader.displayName = 'AlertDialogHeader';
 
-function AlertDialogFooter({
-  className,
-  children,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<'div'>) {
+function AlertDialogFooter({ className, children, ref, ...props }: React.ComponentPropsWithRef<'div'>) {
   return (
     <div
       ref={ref}
@@ -125,12 +113,7 @@ function AlertDialogTitle({
   return (
     <AlertDialogPrimitive.Title
       ref={ref}
-      className={addClassName(
-        className,
-        'text-figma',
-        'text-figma-body-medium',
-        'font-figma-strong',
-      )}
+      className={addClassName(className, 'text-figma', 'text-figma-body-medium', 'font-figma-strong')}
       {...props}
     />
   );

@@ -4,10 +4,7 @@ import type { ThemeCSSVariableKey } from '../theme/colors/types';
 
 export { FigmaLightThemeCSSVariables, FigmaDarkThemeCSSVariables, FigJamLightThemeCSSVariables };
 export { FigJamDarkThemeCSSVariables } from '../theme/colors/figjam';
-export {
-  DevModeLightThemeCSSVariables,
-  DevModeDarkThemeCSSVariables,
-} from '../theme/colors/devmode';
+export { DevModeLightThemeCSSVariables, DevModeDarkThemeCSSVariables } from '../theme/colors/devmode';
 export { SlidesLightThemeCSSVariables, SlidesDarkThemeCSSVariables } from '../theme/colors/slides';
 export type { FigmaThemeCSSVariables, FigmaThemeCSSVariableKey } from '../theme/colors/figma';
 export type { FigJamThemeCSSVariables, FigJamThemeCSSVariableKey } from '../theme/colors/figjam';

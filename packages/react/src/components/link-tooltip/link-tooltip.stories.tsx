@@ -5,13 +5,7 @@ import { ValueField } from '~/components/value-field';
 import { FolderIcon, FrameIcon, LinkIcon, MailIcon, PageIcon, PhoneIcon, PlayIcon } from '~/icons';
 
 import * as Popover from '../popover';
-import {
-  LinkTooltip,
-  LinkTooltipAction,
-  LinkTooltipInput,
-  LinkTooltipItem,
-  LinkTooltipPopup,
-} from './link-tooltip';
+import { LinkTooltip, LinkTooltipAction, LinkTooltipInput, LinkTooltipItem, LinkTooltipPopup } from './link-tooltip';
 
 const meta = {
   title: 'Components/LinkTooltip',
@@ -94,6 +88,7 @@ const urlFormatter = {
 export const InField: Story = {
   render: function Render() {
     const [url, setUrl] = React.useState('https://google.com');
+
     return (
       <div className="pt-40">
         <Popover.Root defaultOpen>

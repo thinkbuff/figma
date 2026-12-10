@@ -153,9 +153,7 @@ export const Default: Story = {
           variant="secondary"
           onClick={() => {
             toast.promise(
-              new Promise<{ name: string }>((resolve) =>
-                setTimeout(() => resolve({ name: 'Figma' }), 2000),
-              ),
+              new Promise<{ name: string }>((resolve) => setTimeout(() => resolve({ name: 'Figma' }), 2000)),
               {
                 loading: 'Loading...',
                 description: () => {

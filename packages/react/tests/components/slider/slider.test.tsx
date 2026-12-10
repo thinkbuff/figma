@@ -1,14 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
-import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
 
-import {
-  Slider,
-  SliderRange,
-  SliderRoot,
-  SliderThumb,
-  SliderTrack,
-} from '~/components/slider/slider';
+import { render } from 'vitest-browser-react';
+
+import { Slider, SliderRange, SliderRoot, SliderThumb, SliderTrack } from '~/components/slider/slider';
 
 import { clickAt, firstArg } from '../../test-utils';
 
@@ -194,9 +189,7 @@ describe('range coverage', () => {
       </SliderRoot>,
     );
 
-    const range = document
-      .querySelector<HTMLElement>('[data-testid="range"]')!
-      .getBoundingClientRect();
+    const range = document.querySelector<HTMLElement>('[data-testid="range"]')!.getBoundingClientRect();
     const thumbs = [...document.querySelectorAll<HTMLElement>('[role="slider"], [data-index]')]
       .filter((el) => el.hasAttribute('data-index'))
       .map((el) => el.getBoundingClientRect());

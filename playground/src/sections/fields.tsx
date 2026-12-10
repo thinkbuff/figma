@@ -1,12 +1,6 @@
 import { useState } from 'react';
 
-import {
-  CloseIcon,
-  EyedropperIcon,
-  LinkBrokenIcon,
-  OpacityIcon,
-  SearchIcon,
-} from '@thinkbuff/figma-react';
+import { CloseIcon, EyedropperIcon, LinkBrokenIcon, OpacityIcon, SearchIcon } from '@thinkbuff/figma-react';
 import { ActionIcon } from '@thinkbuff/figma-react/action-icon';
 import { Input, InputSlot } from '@thinkbuff/figma-react/input';
 import { Select } from '@thinkbuff/figma-react/select';

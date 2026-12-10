@@ -95,6 +95,7 @@ export const Disabled: Story = {
 export const Buttons: Story = {
   render: function Render() {
     const [{ value }, updateArgs] = useArgs();
+
     return (
       <Radio.Group
         className="w-48 gap-2"

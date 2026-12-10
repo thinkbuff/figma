@@ -42,6 +42,7 @@ const meta = {
   render: function Render(args) {
     const { open: _, modal, ...props } = args;
     const [{ open }, updateArgs] = useArgs();
+
     return (
       <Sheet.Root
         open={open}

@@ -9,7 +9,9 @@ function pxToRem(px: number) {
   if (px === 0) {
     return '0';
   }
+
   const rem = Number((px / 16).toFixed(5));
+
   return `${rem}`.replace(/^(-?)0\./, '$1.') + 'rem';
 }
 
@@ -21,6 +23,7 @@ function letterSpacingRem(letterSpacingEm: number, fontSizePx: number) {
   if (rem === 0) {
     return '0';
   }
+
   return `${rem}`.replace(/^(-?)0\./, '$1.') + 'rem';
 }
 
@@ -41,10 +44,7 @@ export const SharedFoundationVariables: Record<string, string> = {
   '--figma-font-family-code': extensions['font-family'].code.value,
   '--figma-font-family-display': extensions['font-family'].display.value,
   ...Object.fromEntries(
-    Object.entries(typography.weight).map(([name, weight]) => [
-      `--figma-font-weight-${name}`,
-      String(weight),
-    ]),
+    Object.entries(typography.weight).map(([name, weight]) => [`--figma-font-weight-${name}`, String(weight)]),
   ),
   ...Object.fromEntries(
     Object.entries(typography.styles).flatMap(([name, style]) => [
@@ -68,28 +68,16 @@ export const SharedFoundationVariables: Record<string, string> = {
       .map(([name, value]) => [spaceKey(name), value]),
   ),
   ...Object.fromEntries(
-    Object.entries(extensions['border-width']).map(([name, entry]) => [
-      `--figma-border-width-${name}`,
-      entry.value,
-    ]),
+    Object.entries(extensions['border-width']).map(([name, entry]) => [`--figma-border-width-${name}`, entry.value]),
   ),
   ...Object.fromEntries(
-    Object.entries(extensions.duration).map(([name, entry]) => [
-      `--figma-duration-${name}`,
-      entry.value,
-    ]),
+    Object.entries(extensions.duration).map(([name, entry]) => [`--figma-duration-${name}`, entry.value]),
   ),
   ...Object.fromEntries(
-    Object.entries(extensions.opacity).map(([name, entry]) => [
-      `--figma-opacity-${name}`,
-      entry.value,
-    ]),
+    Object.entries(extensions.opacity).map(([name, entry]) => [`--figma-opacity-${name}`, entry.value]),
   ),
   ...Object.fromEntries(
-    Object.entries(extensions['z-index']).map(([name, entry]) => [
-      `--figma-z-index-${name}`,
-      entry.value,
-    ]),
+    Object.entries(extensions['z-index']).map(([name, entry]) => [`--figma-z-index-${name}`, entry.value]),
   ),
   '--figma-shadow-slider': extensions['shadow-slider'].value,
   '--figma-shadow-hud': extensions['shadow-hud'].value,

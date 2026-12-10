@@ -28,16 +28,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-const colors = [
-  'default',
-  'brand',
-  'component',
-  'danger',
-  'warning',
-  'success',
-  'selected',
-  'figjam',
-] as const;
+const colors = ['default', 'brand', 'component', 'danger', 'warning', 'success', 'selected', 'figjam'] as const;
 
 export const Gallery: Story = {
   render: (args) => (

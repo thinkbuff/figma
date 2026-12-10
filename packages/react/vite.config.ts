@@ -2,12 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite-plus';
+import { playwright } from 'vite-plus/test/browser-playwright';
+import react from '@vitejs/plugin-react';
 
 import tailwindcss from '@tailwindcss/vite';
-import { playwright } from '@vitest/browser-playwright';
-import { glob } from 'glob';
 
 import { dependencies } from './package.json';
 
@@ -26,9 +25,8 @@ const viteResolve = {
 // partially-optimized dep graph leaves stale Radix chunks in the browser
 // test cache after a dependency swap (phantom VRT diffs).
 const baseUiSubpaths = Object.keys(
-  JSON.parse(
-    fs.readFileSync(path.resolve(__dirname, 'node_modules/@base-ui/react/package.json'), 'utf8'),
-  ).exports as Record<string, unknown>,
+  JSON.parse(fs.readFileSync(path.resolve(__dirname, 'node_modules/@base-ui/react/package.json'), 'utf8'))
+    .exports as Record<string, unknown>,
 )
   .filter((key) => key !== '.' && !key.includes('*') && key !== './package.json')
   .map((key) => `@base-ui/react/${key.slice(2)}`);
@@ -54,9 +52,10 @@ const optimizeDeps = {
 };
 
 const entries = Object.fromEntries(
-  glob
-    .sync('src/**/*.{ts,tsx}', {
-      ignore: ['src/**/*.stories.*'],
+  fs
+    .globSync('src/**/*.{ts,tsx}', {
+      cwd: __dirname,
+      exclude: ['src/**/*.stories.*'],
     })
     .map((file) => [
       path.relative('src', file.slice(0, file.length - path.extname(file).length)),

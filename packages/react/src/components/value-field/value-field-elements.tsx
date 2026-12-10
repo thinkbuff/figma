@@ -23,10 +23,7 @@ type ValueFieldContext = {
   setScrubbing: (scrubbing: boolean) => void;
 };
 
-const [ValueFieldProvider, useValueFieldContext] = createContext<ValueFieldContext | null>(
-  'ValueFieldProvider',
-  null,
-);
+const [ValueFieldProvider, useValueFieldContext] = createContext<ValueFieldContext | null>('ValueFieldProvider', null);
 
 interface RootProps extends React.ComponentPropsWithRef<'label'> {
   disabled?: boolean;
@@ -133,11 +130,7 @@ Root.displayName = 'ValueField.Root';
 Label.displayName = 'ValueField.Label';
 Multi.displayName = 'ValueField.Multi';
 
-function useValueFieldProviderValue(
-  disabled: boolean | undefined,
-  context: ValueFieldContext | null,
-  inMulti = false,
-) {
+function useValueFieldProviderValue(disabled: boolean | undefined, context: ValueFieldContext | null, inMulti = false) {
   const [scrubbing, setScrubbing] = React.useState(false);
   const scrubTargetsRef = React.useRef<ValueFieldScrubTarget[]>([]);
   const inheritedDisabled = disabled || context?.disabled ? true : undefined;
@@ -148,10 +141,7 @@ function useValueFieldProviderValue(
       return () => {};
     }
 
-    scrubTargetsRef.current = [
-      ...scrubTargetsRef.current.filter((item) => item !== target),
-      target,
-    ];
+    scrubTargetsRef.current = [...scrubTargetsRef.current.filter((item) => item !== target), target];
 
     return () => {
       scrubTargetsRef.current = scrubTargetsRef.current.filter((item) => item !== target);

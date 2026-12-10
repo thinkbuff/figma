@@ -62,6 +62,7 @@ function TabsTrigger({ className, ref, ...props }: TabsTriggerProps) {
       node.style.width = `${node.getBoundingClientRect().width}px`;
     }
   }, []);
+
   return (
     <Tabs.Tab
       ref={useComposedRefs(ref, fixedWidthRef)}

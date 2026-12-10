@@ -145,6 +145,7 @@ export const WithTooltip: Story = {
   },
   render: function Render(args) {
     const [{ value }, updateArgs] = useArgs();
+
     return (
       <TooltipProvider delay={100}>
         <Tooltip content={<p>Spacing</p>}>

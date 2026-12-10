@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { Radio } from '~/components/radio/index';
 
@@ -40,12 +41,8 @@ describe('Radio', () => {
 
     await userEvent.click(page.getByRole('radio', { name: 'Option B' }));
 
-    await expect
-      .element(page.getByRole('radio', { name: 'Option B' }))
-      .toHaveAttribute('aria-checked', 'true');
-    await expect
-      .element(page.getByRole('radio', { name: 'Option A' }))
-      .toHaveAttribute('aria-checked', 'false');
+    await expect.element(page.getByRole('radio', { name: 'Option B' })).toHaveAttribute('aria-checked', 'true');
+    await expect.element(page.getByRole('radio', { name: 'Option A' })).toHaveAttribute('aria-checked', 'false');
   });
 
   it('moves selection with arrow keys', async () => {
@@ -54,14 +51,10 @@ describe('Radio', () => {
     (page.getByRole('radio', { name: 'Option A' }).element() as HTMLElement).focus();
     pressKey('ArrowDown');
 
-    await expect
-      .element(page.getByRole('radio', { name: 'Option B' }))
-      .toHaveAttribute('aria-checked', 'true');
+    await expect.element(page.getByRole('radio', { name: 'Option B' })).toHaveAttribute('aria-checked', 'true');
 
     pressKey('ArrowDown');
-    await expect
-      .element(page.getByRole('radio', { name: 'Option C' }))
-      .toHaveAttribute('aria-checked', 'true');
+    await expect.element(page.getByRole('radio', { name: 'Option C' })).toHaveAttribute('aria-checked', 'true');
   });
 
   it('skips disabled items during keyboard navigation', async () => {
@@ -86,20 +79,14 @@ describe('Radio', () => {
     (page.getByRole('radio', { name: 'Option A' }).element() as HTMLElement).focus();
     pressKey('ArrowDown');
 
-    await expect
-      .element(page.getByRole('radio', { name: 'Option C' }))
-      .toHaveAttribute('aria-checked', 'true');
-    await expect
-      .element(page.getByRole('radio', { name: 'Option B' }))
-      .toHaveAttribute('aria-checked', 'false');
+    await expect.element(page.getByRole('radio', { name: 'Option C' })).toHaveAttribute('aria-checked', 'true');
+    await expect.element(page.getByRole('radio', { name: 'Option B' })).toHaveAttribute('aria-checked', 'false');
   });
 
   it('respects defaultValue', async () => {
     await render(<Fixture defaultValue="b" />);
 
-    await expect
-      .element(page.getByRole('radio', { name: 'Option B' }))
-      .toHaveAttribute('aria-checked', 'true');
+    await expect.element(page.getByRole('radio', { name: 'Option B' })).toHaveAttribute('aria-checked', 'true');
   });
 
   it('calls onValueChange with the selected value', async () => {

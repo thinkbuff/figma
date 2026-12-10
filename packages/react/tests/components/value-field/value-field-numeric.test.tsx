@@ -1,7 +1,8 @@
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { Numeric, type NumericProps } from '~/components/value-field/value-field-numeric';
 

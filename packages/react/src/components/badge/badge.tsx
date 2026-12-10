@@ -89,6 +89,7 @@ function Badge({
       : variant === 'strong'
         ? (strongColors[color as BadgeColor] ?? strongColors.default)
         : (lightColors[color as BadgeColor] ?? lightColors.default);
+
   return (
     <span
       ref={ref}
@@ -117,10 +118,7 @@ function BadgeDot({ className, ref, ...props }: React.ComponentPropsWithRef<'spa
   return (
     <span
       ref={ref}
-      className={cn(
-        'inline-flex size-[9px] items-center justify-center rounded-figma-md bg-figma',
-        className,
-      )}
+      className={cn('inline-flex size-[9px] items-center justify-center rounded-figma-md bg-figma', className)}
       {...props}
     >
       <span className="size-[5px] rounded-[3px] bg-figma-brand" />

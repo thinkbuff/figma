@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { allThemeClasses, renderStory, stories, themes } from './stories';
 
@@ -58,9 +58,11 @@ for (const story of matched) {
             `activeElement: <${activeEl.tagName.toLowerCase()}> .${(activeEl.getAttribute('class') ?? '').trim()}`,
           );
         }
+
         for (const child of container.children) {
           dump(child, 0, lines);
         }
+
         expect(lines.length).toBeGreaterThan(0);
         console.log(`[${story.id} | ${theme}]\n${lines.join('\n')}\n`);
       });

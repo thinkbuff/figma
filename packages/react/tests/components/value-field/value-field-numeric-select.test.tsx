@@ -1,19 +1,15 @@
-import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
-import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
 
-import {
-  NumericSelect,
-  type NumericSelectProps,
-} from '~/components/value-field/value-field-numeric-select';
+import { useState } from 'react';
+import { render } from 'vitest-browser-react';
+
+import { NumericSelect, type NumericSelectProps } from '~/components/value-field/value-field-numeric-select';
 
 const LABEL = 'Size';
 const OPTIONS = [10, 12, 14, 20];
 
-type TestNumericSelectProps = Partial<
-  Omit<NumericSelectProps, 'value' | 'onChange' | 'options'>
-> & {
+type TestNumericSelectProps = Partial<Omit<NumericSelectProps, 'value' | 'onChange' | 'options'>> & {
   initialValue: number;
   options?: readonly number[];
 };
@@ -91,9 +87,7 @@ describe('NumericSelect', () => {
     await userEvent.keyboard('21');
     await userEvent.keyboard('{Enter}');
     await userEvent.click(trigger());
-    await expect
-      .element(page.getByRole('option', { name: '21', selected: true }))
-      .toBeInTheDocument();
+    await expect.element(page.getByRole('option', { name: '21', selected: true })).toBeInTheDocument();
     await expect
       .poll(() =>
         page

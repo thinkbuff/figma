@@ -5,6 +5,5 @@ import { toThemeTokenMap } from './from-tokens';
 export const SlidesLightThemeCSSVariables = toThemeTokenMap(slidesLightTokens);
 export const SlidesDarkThemeCSSVariables = toThemeTokenMap(slidesDarkTokens);
 
-export type SlidesThemeCSSVariables = typeof SlidesLightThemeCSSVariables &
-  typeof SlidesDarkThemeCSSVariables;
+export type SlidesThemeCSSVariables = typeof SlidesLightThemeCSSVariables & typeof SlidesDarkThemeCSSVariables;
 export type SlidesThemeCSSVariableKey = keyof SlidesThemeCSSVariables;

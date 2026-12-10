@@ -133,15 +133,10 @@ function NumericSelect(props: NumericSelectProps) {
           collisionPadding={0}
         >
           <BaseSelect.Popup
-            className={cn(
-              menuPopupClassName,
-              'relative flex flex-col overflow-hidden min-w-20 p-2',
-            )}
+            className={cn(menuPopupClassName, 'relative flex flex-col overflow-hidden min-w-20 p-2')}
             onFocus={clearHighlightOnPopupFocus}
           >
-            <BaseSelect.ScrollUpArrow
-              className={cn(menuScrollButtonClassName, 'absolute inset-x-0 top-0 z-10')}
-            >
+            <BaseSelect.ScrollUpArrow className={cn(menuScrollButtonClassName, 'absolute inset-x-0 top-0 z-10')}>
               <ChevronUpIcon />
             </BaseSelect.ScrollUpArrow>
             <BaseSelect.List className="min-h-0 overflow-y-auto">
@@ -176,9 +171,7 @@ function NumericSelect(props: NumericSelectProps) {
                 </BaseSelect.Item>
               ))}
             </BaseSelect.List>
-            <BaseSelect.ScrollDownArrow
-              className={cn(menuScrollButtonClassName, 'absolute inset-x-0 bottom-0 z-10')}
-            >
+            <BaseSelect.ScrollDownArrow className={cn(menuScrollButtonClassName, 'absolute inset-x-0 bottom-0 z-10')}>
               <ChevronDownIcon />
             </BaseSelect.ScrollDownArrow>
           </BaseSelect.Popup>
@@ -191,6 +184,7 @@ function NumericSelect(props: NumericSelectProps) {
 function getSelectOptions(value: number, options: readonly number[], valueOption: boolean) {
   const optionItems = options.map((option) => {
     const optionValue = toSelectValue(option);
+
     return { value: optionValue, label: optionValue };
   });
 

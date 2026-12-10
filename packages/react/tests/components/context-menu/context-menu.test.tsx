@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
+import { page } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
 
 import { ContextMenu } from '~/components/context-menu/index';
 
@@ -24,12 +25,8 @@ describe('ContextMenu', () => {
   it('opens the menu on right-click', async () => {
     await render(<Fixture />);
     const trigger = page.getByText('Right click here');
-    trigger
-      .element()
-      .dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 20, clientY: 20 }));
+    trigger.element().dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 20, clientY: 20 }));
     await expect.poll(() => page.getByRole('menu').query()).not.toBeNull();
-    await expect
-      .poll(() => page.getByRole('menuitem', { name: 'Paste here' }).query())
-      .not.toBeNull();
+    await expect.poll(() => page.getByRole('menuitem', { name: 'Paste here' }).query()).not.toBeNull();
   });
 });

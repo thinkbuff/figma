@@ -1,4 +1,4 @@
 /// <reference types="vitest" />
 
-import type {} from '@vitest/browser/matchers';
-import type {} from 'vitest/browser';
+import type {} from 'vite-plus/test/browser';
+import type {} from 'vite-plus/test/matchers';

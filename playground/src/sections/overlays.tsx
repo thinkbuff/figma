@@ -1,13 +1,6 @@
 import { useState } from 'react';
 
-import {
-  EllipsisIcon,
-  LinkIcon,
-  MailIcon,
-  PageIcon,
-  PhoneIcon,
-  PlayIcon,
-} from '@thinkbuff/figma-react';
+import { EllipsisIcon, LinkIcon, MailIcon, PageIcon, PhoneIcon, PlayIcon } from '@thinkbuff/figma-react';
 import { ActionIcon } from '@thinkbuff/figma-react/action-icon';
 import { AlertDialog } from '@thinkbuff/figma-react/alert-dialog';
 import { Button } from '@thinkbuff/figma-react/button';
@@ -16,12 +9,7 @@ import { Dialog } from '@thinkbuff/figma-react/dialog';
 import { DropdownMenu } from '@thinkbuff/figma-react/dropdown-menu';
 import { Input } from '@thinkbuff/figma-react/input';
 import { Label } from '@thinkbuff/figma-react/label';
-import {
-  LinkTooltip,
-  LinkTooltipAction,
-  LinkTooltipInput,
-  LinkTooltipItem,
-} from '@thinkbuff/figma-react/link-tooltip';
+import { LinkTooltip, LinkTooltipAction, LinkTooltipInput, LinkTooltipItem } from '@thinkbuff/figma-react/link-tooltip';
 import * as Popover from '@thinkbuff/figma-react/popover';
 import { Sheet } from '@thinkbuff/figma-react/sheet';
 import { Tooltip } from '@thinkbuff/figma-react/tooltip';
@@ -150,9 +138,7 @@ function Dialogs() {
             />
           </Dialog.Header>
           <Dialog.Section>
-            <Dialog.Description>
-              Make changes to your profile here. Click save when you are done.
-            </Dialog.Description>
+            <Dialog.Description>Make changes to your profile here. Click save when you are done.</Dialog.Description>
           </Dialog.Section>
           <Dialog.Section className="grid gap-4">
             <div className="grid grid-cols-4 items-center gap-4">
@@ -191,22 +177,18 @@ function Dialogs() {
         </Dialog.Content>
       </Dialog.Root>
       <AlertDialog.Root>
-        <AlertDialog.Trigger
-          render={<Button variant="secondary-destructive">Delete account</Button>}
-        />
+        <AlertDialog.Trigger render={<Button variant="secondary-destructive">Delete account</Button>} />
         <AlertDialog.Content>
           <AlertDialog.Header>
             <AlertDialog.Title>Are you absolutely sure?</AlertDialog.Title>
           </AlertDialog.Header>
           <AlertDialog.Description>
-            This action cannot be undone. This will permanently delete your account and remove your
-            data from our servers.
+            This action cannot be undone. This will permanently delete your account and remove your data from our
+            servers.
           </AlertDialog.Description>
           <AlertDialog.Footer className="justify-end gap-2">
             <AlertDialog.Cancel render={<Button variant="secondary">Cancel</Button>} />
-            <AlertDialog.Action
-              render={<Button variant="destructive">Yes, delete account</Button>}
-            />
+            <AlertDialog.Action render={<Button variant="destructive">Yes, delete account</Button>} />
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>

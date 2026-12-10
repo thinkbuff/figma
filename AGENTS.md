@@ -11,8 +11,7 @@ Per-component design audits live in `docs/audit/` (gitignored, local only).
 - Tests live in `packages/<pkg>/tests/` mirroring `src/` (e.g.
   `src/components/x/x.test.tsx` → `tests/components/x/x.test.tsx`); shared
   helpers in `packages/react/tests/test-utils/`; never colocate tests in `src/`.
-- React tests import sources via the `~` alias (`~/components/x/x`); theme and
-  utils tests use relative `../src/...` paths.
+- Tests across all packages import sources via the `~` alias (`~/...` → `./src/*`).
 
 ## Verify
 

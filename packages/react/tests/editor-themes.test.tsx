@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import devmodeLight from '../../theme/tokens/colors/devmode-light.json';
 import figjamDark from '../../theme/tokens/colors/figjam-dark.json';
@@ -34,6 +34,7 @@ describe('editor theme selectors', () => {
       document.documentElement.classList.add(...classes);
       expect(brand()).toBe(expected);
     }
+
     clear();
   });
 });

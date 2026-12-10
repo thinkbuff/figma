@@ -19,6 +19,7 @@ const extra = process.argv.slice(2);
 if (extra[0] === '--') {
   extra.shift();
 }
+
 execFileSync('pnpm', ['-F', '@thinkbuff/figma-react', 'test:visual:update', ...extra], {
   cwd: root,
   stdio: 'inherit',
@@ -43,6 +44,7 @@ if (changed.length === 0 && added.length === 0) {
   for (const file of changed) {
     console.log(`changed  ${file}  (before: ${path.join(before, file)})`);
   }
+
   for (const file of added) {
     console.log(`added    ${file}`);
   }

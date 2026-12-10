@@ -7,10 +7,8 @@ const colors: Record<VisualBellColor, string> = {
   default: 'bg-figma text-figma [--bell-edge:var(--figma-color-bordertranslucent)]',
   danger: 'bg-figma-danger text-figma-ondanger [--bell-edge:var(--figma-color-bordertranslucent)]',
   brand: 'bg-figma-brand text-figma-onbrand [--bell-edge:var(--figma-color-bordertranslucent)]',
-  success:
-    'bg-figma-success text-figma-onsuccess [--bell-edge:var(--figma-color-bordertranslucent)]',
-  component:
-    'bg-figma-component text-figma-oncomponent [--bell-edge:var(--figma-color-bordertranslucent)]',
+  success: 'bg-figma-success text-figma-onsuccess [--bell-edge:var(--figma-color-bordertranslucent)]',
+  component: 'bg-figma-component text-figma-oncomponent [--bell-edge:var(--figma-color-bordertranslucent)]',
 };
 
 interface VisualBellRootProps extends React.ComponentPropsWithRef<'div'> {
@@ -73,12 +71,7 @@ function VisualBellActions({ className, ref, ...props }: React.ComponentPropsWit
 
 VisualBellActions.displayName = 'VisualBellActions';
 
-function VisualBellAction({
-  className,
-  ref,
-  type = 'button',
-  ...props
-}: React.ComponentPropsWithRef<'button'>) {
+function VisualBellAction({ className, ref, type = 'button', ...props }: React.ComponentPropsWithRef<'button'>) {
   return (
     <button
       ref={ref}

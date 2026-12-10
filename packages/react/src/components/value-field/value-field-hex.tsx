@@ -45,6 +45,7 @@ function createFormatter(options: FormatterOptions): Formatter<RGBA> {
     parse(input, currentValue) {
       if (isValidNamedColor(input)) {
         const { r, g, b } = namedColors[input];
+
         return {
           valid: true,
           value: { r: r / 255, g: g / 255, b: b / 255, a: currentValue.a },
@@ -54,6 +55,7 @@ function createFormatter(options: FormatterOptions): Formatter<RGBA> {
       try {
         const hex = expandToHex8(getFirstValidSubstring(input), currentValue);
         const rgba = hex8toRgba(hex);
+
         return {
           value: ignoreAlpha ? { ...rgba, a: 1 } : rgba,
           valid: true,
@@ -77,6 +79,7 @@ function createFormatter(options: FormatterOptions): Formatter<RGBA> {
     },
     incrementBy(value, amount, incrementTargets): RGBA {
       incrementTargets ??= { r: true, g: true, b: true };
+
       return {
         r: incrementTargets.r ? clampByte(Math.round(value.r * 255) + amount) / 255 : value.r,
         g: incrementTargets.g ? clampByte(Math.round(value.g * 255) + amount) / 255 : value.g,
@@ -137,6 +140,7 @@ function isValidNamedColor(input: string): input is keyof typeof namedColors {
 
 function getFirstValidSubstring(input: string) {
   const pattern = /[0-9a-f]+/gi;
+
   return input.match(pattern)?.[0] ?? '';
 }
 
