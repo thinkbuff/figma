@@ -18,6 +18,7 @@ export function supportsFill(
   | StickyNode
   | TableNode
   | TextNode
+  | TextPathNode
   | VectorNode
   | WashiTapeNode {
   if (
@@ -38,6 +39,7 @@ export function supportsFill(
     node.type === 'STICKY' ||
     node.type === 'TABLE' ||
     node.type === 'TEXT' ||
+    node.type === 'TEXT_PATH' ||
     node.type === 'VECTOR' ||
     node.type === 'WASHI_TAPE'
   ) {

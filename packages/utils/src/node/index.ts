@@ -1,3 +1,4 @@
+export * from './can-set-characters';
 export * from './clone-deep';
 export * from './clone-nodes-to-maximum';
 export * from './load-fonts-async';
@@ -8,3 +9,4 @@ export * from './supports-fill';
 export * from './supports-resize';
 export * from './supports-stroke-mixed';
 export * from './supports-stroke';
+export * from './viewport';

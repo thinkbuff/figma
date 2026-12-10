@@ -1,6 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
-import { createMessageChannel } from '../src/message-channel';
+import { createMessageChannel } from '~/message-channel';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -141,6 +141,19 @@ describe('browser receive path', () => {
     expect(unkeyedHandler).toHaveBeenCalledOnce();
   });
 
+  it('onMessage returns an unsubscribe function', () => {
+    const channel = createMessageChannel();
+    const handler = vi.fn<() => void>();
+
+    const unsubscribe = channel.onMessage('ping', handler, { key: 'k1' });
+    dispatch({ type: 'ping', key: 'k1' });
+    expect(handler).toHaveBeenCalledOnce();
+
+    unsubscribe();
+    dispatch({ type: 'ping', key: 'k1' });
+    expect(handler).toHaveBeenCalledOnce();
+  });
+
   it('ignores messages without a pluginMessage or type', () => {
     const channel = createMessageChannel();
     const handler = vi.fn<() => void>();
@@ -234,6 +247,61 @@ describe('sandbox receive path', () => {
     dispatch({ type: 'ping' });
 
     expect(handler).toHaveBeenCalledOnce();
+  });
+
+  it('routes keyed sandbox messages to a matching keyed handler when registered', () => {
+    const channel = createMessageChannel();
+    const keyed = vi.fn<() => void>();
+    const unkeyed = vi.fn<() => void>();
+
+    channel.onMessage('ping', unkeyed);
+    channel.onMessage('ping', keyed, { key: 'req-1' });
+
+    const msg: AnyMessage = { type: 'ping', key: 'req-1' };
+    dispatch(msg);
+
+    expect(keyed).toHaveBeenCalledOnce();
+    expect(keyed).toHaveBeenCalledWith(msg);
+    expect(unkeyed).not.toHaveBeenCalled();
+  });
+
+  it('prefers figma.ui.on/off when available and detaches on dispose()', () => {
+    const listeners = new Set<(msg: AnyMessage) => void>();
+    const on = vi.fn((_event: string, fn: (msg: AnyMessage) => void) => {
+      listeners.add(fn);
+    });
+    const off = vi.fn((_event: string, fn: (msg: AnyMessage) => void) => {
+      listeners.delete(fn);
+    });
+    vi.stubGlobal('figma', { ui: { on, off, postMessage: vi.fn<() => void>() } });
+
+    const channel = createMessageChannel();
+    const handler = vi.fn<() => void>();
+    channel.onMessage('ping', handler);
+
+    expect(on).toHaveBeenCalledOnce();
+    for (const listener of listeners) {
+      listener({ type: 'ping' });
+    }
+
+    expect(handler).toHaveBeenCalledOnce();
+
+    channel.dispose();
+    expect(off).toHaveBeenCalledOnce();
+    expect(listeners.size).toBe(0);
+  });
+
+  it('does not attach or warn under Node when neither window nor figma exists', () => {
+    vi.stubGlobal('window', void 0);
+    vi.stubGlobal('figma', void 0);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+    const channel = createMessageChannel();
+    channel.onMessage('ping', vi.fn<() => void>());
+    channel.dispose();
+
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 
   it('silently ignores invalid messages (null, undefined, missing type)', () => {

@@ -19,34 +19,89 @@ export const DEFAULT_FONT_STYLES = [
   'Black Italic',
 ];
 
+export type FontFallbackInfo = {
+  /**
+   * Original font(s) that could not be loaded before falling back.
+   */
+  originalFonts: FontName[];
+  /**
+   * Fallback font that was loaded and applied to the text node.
+   */
+  fallbackFont: FontName;
+};
+
+export type LoadFontsAsyncOptions = {
+  /**
+   * Additional font style names allowed when mapping a missing font style to Inter.
+   */
+  fontStyles?: string[];
+  /**
+   * Custom font loader (e.g. operation-scoped font cache). Defaults to `figma.loadFontAsync`.
+   */
+  loadFont?: (font: FontName) => Promise<void>;
+  /**
+   * Invoked after a missing font is replaced with the Inter fallback.
+   */
+  onFallback?: (info: FontFallbackInfo) => void;
+};
+
 /**
- * Loads fonts asynchronously for a given TextNode and font styles.
+ * Loads all fonts used by a TextNode (deduplicated), falling back to Inter when the node has a
+ * missing font and rethrowing non-missing-font load errors.
  *
  * @param node - The TextNode to load fonts for.
- * @param fontStyles - An array of font styles to load.
+ * @param options - Optional loader, extra fallback styles, and fallback callback.
  *
- * @returns A promise that resolves when the fonts are loaded.
+ * @returns A promise that resolves when the required fonts are loaded.
  */
-export async function loadFontsAsync(node: TextNode, fontStyles: string[] = []) {
-  try {
-    if (node.characters.length > 0) {
-      const fontNames = node.getRangeAllFontNames(0, node.characters.length);
+export async function loadFontsAsync(node: TextNode, options: LoadFontsAsyncOptions = {}): Promise<void> {
+  const { fontStyles = [], loadFont = (font) => figma.loadFontAsync(font), onFallback } = options;
 
-      await Promise.allSettled(fontNames.map((fontName) => figma.loadFontAsync(fontName)));
+  const fontsToLoad: FontName[] = [];
+
+  if (node.characters.length > 0) {
+    fontsToLoad.push(...node.getRangeAllFontNames(0, node.characters.length));
+  } else if (node.fontName !== figma.mixed) {
+    fontsToLoad.push(node.fontName);
+  }
+
+  const uniqueFonts = new Map<string, FontName>();
+  for (const font of fontsToLoad) {
+    const key = `${font.family}\0${font.style}`;
+    if (!uniqueFonts.has(key)) {
+      uniqueFonts.set(key, font);
     }
+  }
 
-    if (node.hasMissingFont) {
-      const style = node.fontName === figma.mixed ? 'Regular' : node.fontName.style;
-      const fontName = {
-        family: 'Inter',
-        style:
-          DEFAULT_FONT_STYLES.includes(style) || fontStyles.includes(style) ? style : 'Regular',
-      };
+  const uniqueFontList = [...uniqueFonts.values()];
+  const results = await Promise.allSettled(uniqueFontList.map((font) => loadFont(font)));
 
-      await figma.loadFontAsync(fontName);
-      node.fontName = fontName;
-    }
-  } catch (error) {
-    console.warn('loadFontAsync', error);
+  if (node.hasMissingFont) {
+    const style = node.fontName === figma.mixed ? 'Regular' : node.fontName.style;
+    const fallbackFont: FontName = {
+      family: 'Inter',
+      style: DEFAULT_FONT_STYLES.includes(style) || fontStyles.includes(style) ? style : 'Regular',
+    };
+
+    const rejectedFonts = uniqueFontList.filter((_, index) => results[index]?.status === 'rejected');
+    const originalFonts =
+      rejectedFonts.length > 0
+        ? rejectedFonts
+        : uniqueFontList.length > 0
+          ? uniqueFontList
+          : node.fontName !== figma.mixed
+            ? [node.fontName]
+            : [];
+
+    await loadFont(fallbackFont);
+    node.fontName = fallbackFont;
+    onFallback?.({ originalFonts, fallbackFont });
+
+    return;
+  }
+
+  const rejected = results.find((result): result is PromiseRejectedResult => result.status === 'rejected');
+  if (rejected) {
+    throw rejected.reason;
   }
 }

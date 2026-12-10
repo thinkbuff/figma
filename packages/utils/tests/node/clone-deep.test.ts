@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
-import { cloneDeep } from '../../src/node/clone-deep';
+import { cloneDeep } from '~/node/clone-deep';
 
 describe('cloneDeep', () => {
   it('returns primitives as-is', () => {
@@ -39,6 +39,22 @@ describe('cloneDeep', () => {
 
     cloned[0] = 9;
     expect(source[0]).toBe(1);
+  });
+
+  it('clones Date and RegExp instances and ignores prototype properties', () => {
+    const date = new Date('2026-01-01T00:00:00.000Z');
+    const regex = /abc/gi;
+    const proto = { inherited: 'skip' };
+    const obj = Object.assign(Object.create(proto) as Record<string, unknown>, { own: 1, date, regex });
+
+    const cloned = cloneDeep(obj);
+
+    expect(cloned.own).toBe(1);
+    expect('inherited' in cloned).toBe(false);
+    expect(cloned.date).toEqual(date);
+    expect(cloned.date).not.toBe(date);
+    expect(cloned.regex).toEqual(regex);
+    expect(cloned.regex).not.toBe(regex);
   });
 
   it('throws on unsupported types', () => {

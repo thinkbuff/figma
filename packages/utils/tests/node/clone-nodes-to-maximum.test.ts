@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { cloneNodesToMaximum } from '../../src/node/clone-nodes-to-maximum';
+import { cloneNodesToMaximum } from '~/node/clone-nodes-to-maximum';
 
 function makeNode() {
   const parent = { appendChild: vi.fn<() => void>() };
@@ -8,6 +8,7 @@ function makeNode() {
     clone: vi.fn<() => object>(() => ({ visible: true })),
     parent,
   };
+
   return node as unknown as FrameNode & { clone: ReturnType<typeof vi.fn> };
 }
 

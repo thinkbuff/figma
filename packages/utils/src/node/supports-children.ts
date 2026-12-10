@@ -7,7 +7,12 @@ export function supportsChildren(
   | FrameNode
   | GroupNode
   | InstanceNode
-  | SectionNode {
+  | SectionNode
+  | SlideGridNode
+  | SlideNode
+  | SlideRowNode
+  | SlotNode
+  | TransformGroupNode {
   return (
     node.type === 'BOOLEAN_OPERATION' ||
     node.type === 'COMPONENT' ||
@@ -15,6 +20,11 @@ export function supportsChildren(
     node.type === 'FRAME' ||
     node.type === 'GROUP' ||
     node.type === 'INSTANCE' ||
-    node.type === 'SECTION'
+    node.type === 'SECTION' ||
+    node.type === 'SLIDE' ||
+    node.type === 'SLIDE_GRID' ||
+    node.type === 'SLIDE_ROW' ||
+    node.type === 'SLOT' ||
+    node.type === 'TRANSFORM_GROUP'
   );
 }
