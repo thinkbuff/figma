@@ -3,16 +3,14 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { describe, expect, it } from 'vite-plus/test';
+
 import { compile } from 'tailwindcss';
-import { describe, expect, it } from 'vitest';
 
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TEST_STYLES = path.resolve(__dirname, 'test-utils/styles.css');
-const TAILWIND_INDEX = path.join(
-  path.dirname(require.resolve('tailwindcss/package.json')),
-  'index.css',
-);
+const TAILWIND_INDEX = path.join(path.dirname(require.resolve('tailwindcss/package.json')), 'index.css');
 
 /**
  * Compile the test stylesheet (same imports as the real bundle) with a set of
@@ -27,6 +25,7 @@ async function buildUtilities(candidates: string[]) {
     loadStylesheet,
     loadModule,
   });
+
   return compiler.build(candidates);
 }
 
@@ -37,12 +36,14 @@ async function loadStylesheet(id: string, base: string) {
       : id.startsWith('.')
         ? path.resolve(base, id)
         : require.resolve(id, { paths: [base, __dirname] });
+
   return { path: file, base: path.dirname(file), content: readFileSync(file, 'utf8') };
 }
 
 async function loadModule(id: string, base: string) {
   const file = require.resolve(id, { paths: [base, __dirname] });
   const module = await import(file);
+
   return { path: file, base: path.dirname(file), module: module.default ?? module };
 }
 
@@ -141,14 +142,26 @@ describe('utility contract', () => {
   });
 
   it('emits the variant selectors the value-field css translation depends on', async () => {
-    const css = await buildUtilities([
-      '[label>&]:last:w-5',
-      'has-[>label:hover]:after:border-figma-border',
-    ]);
+    const css = await buildUtilities(['[label>&]:last:w-5', 'has-[>label:hover]:after:border-figma-border']);
 
     // A Label that is the last direct child of a Root (<label>) shrinks to w-5.
     expect(css).toContain('label > .\\[label\\>\\&\\]\\:last\\:w-5:last-child');
     // NumericSelect moves its hover ring to the Multi frame when a field is hovered.
     expect(css).toContain(':has( > label:hover)');
+  });
+
+  it('compiles scrollbar-figma and single-group toast action+cancel selector', async () => {
+    const css = await buildUtilities([
+      'scrollbar-figma',
+      'scrollbar-figma-none',
+      'group-[:has([data-action]):has([data-cancel])]:row-end-3',
+    ]);
+
+    expect(css).toContain('::-webkit-scrollbar-thumb');
+    expect(css).toContain('var(--figma-color-scrollbar)');
+    expect(css).toContain('scrollbar-width: none');
+    expect(css).not.toContain('scrollbar-width: thin');
+    expect(css).toContain(':where(.group):is(:has([data-action]):has([data-cancel]))');
+    expect(css).toContain('grid-row-end: 3');
   });
 });

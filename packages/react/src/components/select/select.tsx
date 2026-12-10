@@ -20,11 +20,7 @@ const SelectGroup = SelectPrimitive.Group;
 
 const SelectValue = SelectPrimitive.Value;
 
-function SelectArrow({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof SelectPrimitive.Arrow>) {
+function SelectArrow({ className, ref, ...props }: React.ComponentPropsWithRef<typeof SelectPrimitive.Arrow>) {
   return (
     <SelectPrimitive.Arrow
       className={addClassName(
@@ -189,7 +185,7 @@ function SelectContent({
   align,
   sideOffset = withArrow ? 9 : 4,
   alignOffset,
-  collisionPadding,
+  collisionPadding = 8,
   ref,
   ...props
 }: SelectContentProps) {
@@ -212,28 +208,22 @@ function SelectContent({
             'flex flex-col overflow-hidden',
             'w-full',
             'min-w-(--anchor-width)',
-            'max-h-(--available-height)',
+            'max-h-[min(var(--available-height),calc(100vh-2rem))]',
           )}
           {...props}
           ref={ref}
         >
           {withArrow && !alignItemWithTrigger && <SelectArrow />}
           <SelectPrimitive.ScrollUpArrow
-            className={cn(
-              menuScrollButtonClassName,
-              'absolute inset-x-0 top-0 z-10 rounded-t-figma-lg',
-            )}
+            className={cn(menuScrollButtonClassName, 'absolute inset-x-0 top-0 z-10 rounded-t-figma-lg')}
           >
             <ChevronUpIcon />
           </SelectPrimitive.ScrollUpArrow>
-          <SelectPrimitive.List className="min-h-0 overflow-y-auto p-2">
+          <SelectPrimitive.List className="min-h-0 overflow-y-auto p-2 scrollbar-figma">
             {children}
           </SelectPrimitive.List>
           <SelectPrimitive.ScrollDownArrow
-            className={cn(
-              menuScrollButtonClassName,
-              'absolute inset-x-0 bottom-0 z-10 rounded-b-figma-lg',
-            )}
+            className={cn(menuScrollButtonClassName, 'absolute inset-x-0 bottom-0 z-10 rounded-b-figma-lg')}
           >
             <ChevronDownIcon />
           </SelectPrimitive.ScrollDownArrow>
@@ -248,11 +238,7 @@ SelectContent.displayName = 'SelectContent';
 /**
  * Must be rendered inside `Group`.
  */
-function SelectLabel({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof SelectPrimitive.GroupLabel>) {
+function SelectLabel({ className, ref, ...props }: React.ComponentPropsWithRef<typeof SelectPrimitive.GroupLabel>) {
   return (
     <SelectPrimitive.GroupLabel
       className={addClassName(className, menuLabelClassName, 'font-medium')}
@@ -291,11 +277,7 @@ function SelectItem({ className, children, ref, ...props }: SelectItemProps) {
 
 SelectItem.displayName = 'SelectItem';
 
-function SelectSeparator({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof SelectPrimitive.Separator>) {
+function SelectSeparator({ className, ref, ...props }: React.ComponentPropsWithRef<typeof SelectPrimitive.Separator>) {
   return (
     <SelectPrimitive.Separator
       className={addClassName(className, menuSeparatorClassName)}

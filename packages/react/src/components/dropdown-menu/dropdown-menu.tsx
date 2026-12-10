@@ -13,7 +13,7 @@ import {
   menuSeparatorClassName,
   menuItemTrailClassName,
 } from '../menu/menu-classes';
-import { Switch } from '../switch/switch';
+import { Switch } from '../switch';
 
 type PositionerProps = React.ComponentPropsWithRef<typeof MenuPrimitive.Positioner>;
 
@@ -23,11 +23,7 @@ const DropdownMenuRoot = MenuPrimitive.Root;
 
 const DropdownMenuTrigger = MenuPrimitive.Trigger;
 
-function DropdownMenuGroup({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof MenuPrimitive.Group>) {
+function DropdownMenuGroup({ className, ref, ...props }: React.ComponentPropsWithRef<typeof MenuPrimitive.Group>) {
   return (
     <MenuPrimitive.Group
       ref={ref}
@@ -44,11 +40,7 @@ const DropdownMenuSub = MenuPrimitive.SubmenuRoot;
 
 const DropdownMenuRadioGroup = MenuPrimitive.RadioGroup;
 
-function DropdownMenuArrow({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof MenuPrimitive.Arrow>) {
+function DropdownMenuArrow({ className, ref, ...props }: React.ComponentPropsWithRef<typeof MenuPrimitive.Arrow>) {
   return (
     <MenuPrimitive.Arrow
       ref={ref}
@@ -122,7 +114,7 @@ function DropdownMenuPopup({
   align,
   sideOffset,
   alignOffset,
-  collisionPadding,
+  collisionPadding = 8,
   ref,
   ...props
 }: DropdownMenuContentProps) {
@@ -170,11 +162,7 @@ function DropdownMenuContent({ className, sideOffset = 4, ...props }: DropdownMe
 
 DropdownMenuContent.displayName = 'DropdownMenuContent';
 
-function DropdownMenuItem({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof MenuPrimitive.Item>) {
+function DropdownMenuItem({ className, ref, ...props }: React.ComponentPropsWithRef<typeof MenuPrimitive.Item>) {
   return (
     <MenuPrimitive.Item
       ref={ref}
@@ -299,11 +287,7 @@ DropdownMenuItemSwitch.displayName = 'DropdownMenuItemSwitch';
 /**
  * Must be rendered inside `Group` or `RadioGroup`.
  */
-function DropdownMenuLabel({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof MenuPrimitive.GroupLabel>) {
+function DropdownMenuLabel({ className, ref, ...props }: React.ComponentPropsWithRef<typeof MenuPrimitive.GroupLabel>) {
   return (
     <MenuPrimitive.GroupLabel
       ref={ref}
@@ -335,11 +319,7 @@ DropdownMenuSeparator.displayName = 'DropdownMenuSeparator';
  * Right-aligned trail for keyboard shortcuts or other trailing text.
  * Render inside `Item`, `CheckboxItem`, or `RadioItem`.
  */
-function DropdownMenuItemShortcut({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<'span'>) {
+function DropdownMenuItemShortcut({ className, ref, ...props }: React.ComponentPropsWithRef<'span'>) {
   return (
     <span
       ref={ref}
@@ -355,12 +335,7 @@ DropdownMenuItemShortcut.displayName = 'DropdownMenuItemShortcut';
  * Right-aligned badge trail — the spec's `Badge small` Variant=Menu chip
  * (`bg-toolbar` fill, `text-onbrand` label).
  */
-function DropdownMenuItemBadge({
-  className,
-  children,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<'span'>) {
+function DropdownMenuItemBadge({ className, children, ref, ...props }: React.ComponentPropsWithRef<'span'>) {
   return (
     <span
       ref={ref}

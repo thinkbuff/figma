@@ -21,9 +21,9 @@ function Toaster({ className, ...props }: ToasterProps) {
         classNames: {
           toast:
             'group toast grid min-h-14 w-73 auto-rows-fr grid-cols-[auto_1fr_auto] items-stretch overflow-hidden rounded-figma-md bg-figma-menu text-figma-body-medium text-figma-menu shadow-figma-hud',
-          icon: 'relative col-start-1 row-start-1 flex w-8 items-center justify-start self-stretch pl-2 [&_svg]:size-6 [&_.sonner-loading-wrapper]:inset-0 [&_.sonner-loading-wrapper]:m-auto [&_.sonner-spinner]:top-0 [&_.sonner-spinner]:left-0 [&_.sonner-loading-bar]:bg-figma-tooltip group-has-[[data-action]]:group-has-[[data-cancel]]:row-end-3',
+          icon: 'relative col-start-1 row-start-1 flex w-8 items-center justify-start self-stretch pl-2 [&_svg]:size-6 [&_.sonner-loading-wrapper]:inset-0 [&_.sonner-loading-wrapper]:m-auto [&_.sonner-loading-bar]:bg-figma-tooltip group-[:has([data-action]):has([data-cancel])]:row-end-3',
           content:
-            'col-start-2 row-start-1 flex flex-col justify-center gap-0.5 self-stretch pl-2 pr-1 py-2.5 group-has-[[data-icon]]:pl-1 group-has-[[data-action]]:group-has-[[data-cancel]]:row-end-3',
+            'col-start-2 row-start-1 flex flex-col justify-center gap-0.5 self-stretch pl-2 pr-1 py-2.5 group-has-[[data-icon]]:pl-1 group-[:has([data-action]):has([data-cancel])]:row-end-3',
           title: 'text-figma-body-medium line-clamp-2',
           description: 'text-figma-body-medium text-figma-menu',
           success: '[&_[data-icon]]:text-figma-success',

@@ -1,19 +1,14 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { Button } from '~/components/button';
 import { Sheet } from '~/components/sheet/index';
 
 import { firstArg } from '../../test-utils';
 
-function Fixture({
-  open,
-  onOpenChange,
-}: {
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
-}) {
+function Fixture({ open, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void }) {
   return (
     <Sheet.Root
       onOpenChange={onOpenChange}
@@ -97,5 +92,35 @@ describe('Sheet', () => {
     await userEvent.keyboard('{Escape}');
     expect(onOpenChange).toHaveBeenCalled();
     expect(firstArg(onOpenChange)).toBe(false);
+  });
+
+  it('forwards refs on Sheet.Header and Sheet.Footer', async () => {
+    let headerNode: HTMLDivElement | null = null;
+    let footerNode: HTMLDivElement | null = null;
+
+    await render(
+      <Sheet.Root open>
+        <Sheet.Content>
+          <Sheet.Header
+            ref={(el) => {
+              headerNode = el;
+            }}
+          >
+            <Sheet.Title>Ref header</Sheet.Title>
+          </Sheet.Header>
+          <Sheet.Footer
+            ref={(el) => {
+              footerNode = el;
+            }}
+          >
+            Footer
+          </Sheet.Footer>
+        </Sheet.Content>
+      </Sheet.Root>,
+    );
+
+    await expect.element(page.getByRole('dialog', { name: 'Ref header' })).toBeVisible();
+    expect(headerNode).toBeInstanceOf(HTMLDivElement);
+    expect(footerNode).toBeInstanceOf(HTMLDivElement);
   });
 });
