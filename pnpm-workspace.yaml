@@ -8,7 +8,6 @@ catalogs:
     '@commitlint/config-conventional': ^21.3.0
     changelogen: ^0.6.2
     taze: ^21.3.0
-    tsx: ^4.23.15
   figma:
     '@figma/plugin-typings': ^1.143.0
     '@figma/widget-typings': ^1.13.0

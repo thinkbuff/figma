@@ -58,15 +58,14 @@
   "scripts": {
     "clean": "rm -rf dist node_modules",
     "build": "pnpm generate:css && vp pack",
-    "generate:css": "tsx src/theme/generate-css-files.ts",
+    "generate:css": "vpx src/theme/generate-css-files.ts",
     "typecheck": "tsc --noEmit",
     "release": "changelogen --bump --no-output",
     "prepublishOnly": "pnpm build",
     "test": "vitest run",
-    "tokens:import": "tsx scripts/tokens-import.ts"
+    "tokens:import": "vpx scripts/tokens-import.ts"
   },
   "devDependencies": {
-    "tsx": "catalog:cli",
     "typescript": "catalog:toolchain",
     "vite-plus": "catalog:toolchain",
     "vitest": "catalog:test"
