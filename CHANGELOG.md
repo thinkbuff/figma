@@ -1,6 +1,37 @@
 # Changelog
 
 
+## v0.2.0
+
+[compare changes](https://github.com/thinkbuff/figma/compare/v0.1.0...v0.2.0)
+
+### 🚀 Features
+
+- **theme:** Split foundation/base css entries, add scrollbar utilities, and fix preflight ([d68021b](https://github.com/thinkbuff/figma/commit/d68021b))
+- **utils:** Improve message-channel, loadFontsAsync, image cache, and add node helpers ([b2cd72a](https://github.com/thinkbuff/figma/commit/b2cd72a))
+
+### 🐛 Fixes
+
+- **react:** Fix cn groups, toaster selectors, menu bounds, sheet refs, and exports ([11cacd8](https://github.com/thinkbuff/figma/commit/11cacd8))
+- Address PR review findings in utils, avatar, and docs ([0000668](https://github.com/thinkbuff/figma/commit/0000668))
+
+### 🧹 Chore
+
+- Update dependencies and adopt @thinkbuff/oxc-config ([5e38a89](https://github.com/thinkbuff/figma/commit/5e38a89))
+- Replace tsx with vite-plus vpx for TypeScript scripts ([faf28e0](https://github.com/thinkbuff/figma/commit/faf28e0))
+
+### ✅ Tests
+
+- **react:** Update VRT baselines for Chromium 1.65, font stack, and menu padding ([e4ef1cf](https://github.com/thinkbuff/figma/commit/e4ef1cf))
+
+### 🤖 CI
+
+- Streamline release, pages, and verify workflows ([a234194](https://github.com/thinkbuff/figma/commit/a234194))
+
+### ❤️ Contributors
+
+- Eleven ([@eteplus](https://github.com/eteplus))
+
 ## v0.1.0
 
 ### ⚠️ Breaking Changes
