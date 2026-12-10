@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
-import * as colors from '../../src/colors/index';
+import * as colors from '~/colors';
 
 describe('@thinkbuff/figma-theme ./colors compat exports', () => {
   it('exports every pre-Tailwind named export', () => {

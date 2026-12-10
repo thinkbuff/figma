@@ -61,58 +61,34 @@ function getSharedFoundationAliases() {
   return {
     '--font-figma': getSharedFoundationValue('--figma-font-family-default'),
     '--font-figma-code': getSharedFoundationValue('--figma-font-family-code'),
+    '--font-figma-display': getSharedFoundationValue('--figma-font-family-display'),
     ...Object.fromEntries(
       fontWeightScale.map((suffix) => {
         const escapedSuffix = escapeThemeVariableSuffix(suffix);
+
         return [
           `--font-weight-figma-${escapedSuffix}`,
-          getSharedFoundationValue(
-            `--figma-font-weight-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
+          getSharedFoundationValue(`--figma-font-weight-${escapedSuffix}` as keyof typeof SharedFoundationVariables),
         ];
       }),
     ),
     ...Object.fromEntries(
       typographyScale.map((suffix) => {
         const escapedSuffix = escapeThemeVariableSuffix(suffix);
+
         return [
           `--text-figma-${escapedSuffix}`,
-          getSharedFoundationValue(
-            `--figma-font-size-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
+          getSharedFoundationValue(`--figma-font-size-${escapedSuffix}` as keyof typeof SharedFoundationVariables),
         ];
       }),
     ),
     ...Object.fromEntries(
       typographyScale.map((suffix) => {
         const escapedSuffix = escapeThemeVariableSuffix(suffix);
-        return [
-          `--leading-figma-${escapedSuffix}`,
-          getSharedFoundationValue(
-            `--figma-line-height-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
-        ];
-      }),
-    ),
-    ...Object.fromEntries(
-      typographyScale.map((suffix) => {
-        const escapedSuffix = escapeThemeVariableSuffix(suffix);
+
         return [
           `--text-figma-${escapedSuffix}--line-height`,
-          getSharedFoundationValue(
-            `--figma-line-height-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
-        ];
-      }),
-    ),
-    ...Object.fromEntries(
-      typographyScale.map((suffix) => {
-        const escapedSuffix = escapeThemeVariableSuffix(suffix);
-        return [
-          `--tracking-figma-${escapedSuffix}`,
-          getSharedFoundationValue(
-            `--figma-letter-spacing-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
+          getSharedFoundationValue(`--figma-line-height-${escapedSuffix}` as keyof typeof SharedFoundationVariables),
         ];
       }),
     ),
@@ -120,9 +96,7 @@ function getSharedFoundationAliases() {
       semanticTypographyScale.map((suffix) => {
         return [
           `--text-figma-${suffix}--letter-spacing`,
-          getSharedFoundationValue(
-            `--figma-letter-spacing-${suffix}` as keyof typeof SharedFoundationVariables,
-          ),
+          getSharedFoundationValue(`--figma-letter-spacing-${suffix}` as keyof typeof SharedFoundationVariables),
         ];
       }),
     ),
@@ -134,66 +108,60 @@ function getSharedFoundationAliases() {
     ...Object.fromEntries(
       radiusScale.map((suffix) => {
         const escapedSuffix = escapeThemeVariableSuffix(suffix);
+
         return [
           `--radius-figma-${escapedSuffix}`,
-          getSharedFoundationValue(
-            `--figma-radius-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
+          getSharedFoundationValue(`--figma-radius-${escapedSuffix}` as keyof typeof SharedFoundationVariables),
         ];
       }),
     ),
     ...Object.fromEntries(
       spacingScale.map((suffix) => {
         const escapedSuffix = escapeThemeVariableSuffix(suffix);
+
         return [
           `--spacing-figma-${escapedSuffix}`,
-          getSharedFoundationValue(
-            `--figma-space-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
+          getSharedFoundationValue(`--figma-space-${escapedSuffix}` as keyof typeof SharedFoundationVariables),
         ];
       }),
     ),
     ...Object.fromEntries(
       borderWidthScale.map((suffix) => {
         const escapedSuffix = escapeThemeVariableSuffix(suffix);
+
         return [
           `--border-figma-${escapedSuffix}`,
-          getSharedFoundationValue(
-            `--figma-border-width-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
+          getSharedFoundationValue(`--figma-border-width-${escapedSuffix}` as keyof typeof SharedFoundationVariables),
         ];
       }),
     ),
     ...Object.fromEntries(
       durationScale.map((suffix) => {
         const escapedSuffix = escapeThemeVariableSuffix(suffix);
+
         return [
           `--transition-duration-figma-${escapedSuffix}`,
-          getSharedFoundationValue(
-            `--figma-duration-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
+          getSharedFoundationValue(`--figma-duration-${escapedSuffix}` as keyof typeof SharedFoundationVariables),
         ];
       }),
     ),
     ...Object.fromEntries(
       opacityScale.map((suffix) => {
         const escapedSuffix = escapeThemeVariableSuffix(suffix);
+
         return [
           `--opacity-figma-${escapedSuffix}`,
-          getSharedFoundationValue(
-            `--figma-opacity-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
+          getSharedFoundationValue(`--figma-opacity-${escapedSuffix}` as keyof typeof SharedFoundationVariables),
         ];
       }),
     ),
     ...Object.fromEntries(
       zIndexScale.map((suffix) => {
         const escapedSuffix = escapeThemeVariableSuffix(suffix);
+
         return [
           `--z-index-figma-${escapedSuffix}`,
-          getSharedFoundationValue(
-            `--figma-z-index-${escapedSuffix}` as keyof typeof SharedFoundationVariables,
-          ),
+          getSharedFoundationValue(`--figma-z-index-${escapedSuffix}` as keyof typeof SharedFoundationVariables),
         ];
       }),
     ),
@@ -202,12 +170,10 @@ function getSharedFoundationAliases() {
 
 function getInlineShadowAliases() {
   const elevationLevels = ['100', '200', '300', '400', '500'] as const;
+
   return {
     ...Object.fromEntries(
-      elevationLevels.map((level) => [
-        `--shadow-figma-elevation-${level}`,
-        `var(--figma-elevation-${level})`,
-      ]),
+      elevationLevels.map((level) => [`--shadow-figma-elevation-${level}`, `var(--figma-elevation-${level})`]),
     ),
     '--shadow-figma-tooltip': 'var(--figma-elevation-300)',
     '--shadow-figma-menu': 'var(--figma-elevation-400)',
@@ -217,9 +183,7 @@ function getInlineShadowAliases() {
   };
 }
 
-export function serializeThemeColorPreflightDeclarations(
-  theme: Record<ThemeCSSVariableKey, string>,
-) {
+export function serializeThemeColorPreflightDeclarations(theme: Record<ThemeCSSVariableKey, string>) {
   return Object.entries(theme)
     .filter(([name]) => name.startsWith('--figma-color-'))
     .map(([name, value]) => {
@@ -247,27 +211,43 @@ const EDITOR_MODES: Record<
   slides: { light: SlidesLightThemeCSSVariables, dark: SlidesDarkThemeCSSVariables },
 };
 
-/**
- * Selector model (docs/architecture.md §3.3): the editor adds figma-light /
- * figma-dark to <html>; the consumer adds the editor-type class. `:root` only
- * appears on the standalone entry's light block.
- */
-export function generateThemeVariablesCSS(type: ThemeVariablesType, standalone = false) {
-  const sharedFoundationVariablesCSS = `@theme {
+export function generateFoundationCSS() {
+  return `@theme {
 ${serializeCSSVariableDeclarations({ ...SharedFoundationVariables, ...getSharedFoundationAliases() })}
 }
 
 @theme inline {
 ${serializeCSSVariableDeclarations(getInlineShadowAliases())}
 }`;
+}
+
+export type GenerateThemeVariablesOptions = {
+  /**
+   * Include the shared `@theme` foundation blocks in the output.
+   *
+   * @default true
+   */
+  includeFoundation?: boolean;
+};
+
+/**
+ * Selector model (docs/architecture.md §3.3): the editor adds figma-light /
+ * figma-dark to <html>; the consumer adds the editor-type class. `:root` only
+ * appears on the standalone entry's light block.
+ */
+export function generateThemeVariablesCSS(
+  type: ThemeVariablesType,
+  standalone = false,
+  options: GenerateThemeVariablesOptions = {},
+) {
+  const { includeFoundation = true } = options;
+  const foundationPrefix = includeFoundation ? `${generateFoundationCSS()}\n\n` : '';
 
   const lightElevation = { ...LightElevationCSSVariables, ...LegacyElevationShadowVariables };
   const darkElevation = { ...DarkElevationCSSVariables, ...LegacyElevationShadowVariables };
 
   if (type === 'figma') {
-    return `${sharedFoundationVariablesCSS}
-
-:root, html.figma-light, .figma-light {
+    return `${foundationPrefix}:root, html.figma-light, .figma-light {
 ${serializeCSSVariableDeclarations({
   ...FigmaLightThemeCSSVariables,
   ...lightElevation,
@@ -287,9 +267,7 @@ ${serializeCSSVariableDeclarations({
     ? `:root, .${type}, .figma-light .${type}, .${type} .figma-light, .${type}.figma-light`
     : `.${type}, .figma-light .${type}, .${type} .figma-light, .${type}.figma-light`;
 
-  return `${sharedFoundationVariablesCSS}
-
-${lightSelectors} {
+  return `${foundationPrefix}${lightSelectors} {
 ${serializeCSSVariableDeclarations({ ...light, ...lightElevation })}
 }
 

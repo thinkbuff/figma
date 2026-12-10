@@ -9,7 +9,7 @@
     "tailwindcss-figma-theme",
     "tailwindcss-theme"
   ],
-  "homepage": "https://github.com/thinkbuff/figma/tree/main/packages/react#readme",
+  "homepage": "https://github.com/thinkbuff/figma/tree/main/packages/theme#readme",
   "bugs": {
     "url": "https://github.com/thinkbuff/figma/issues"
   },
@@ -50,14 +50,14 @@
       "default": "./dist/colors/index.mjs"
     },
     "./css/*": "./dist/css/*",
-    "./*": "./*"
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "clean": "rm -rf dist node_modules",
-    "build": "pnpm generate:css && vp pack && cp -r src/css dist/css",
+    "build": "pnpm generate:css && vp pack",
     "generate:css": "tsx src/theme/generate-css-files.ts",
     "typecheck": "tsc --noEmit",
     "release": "changelogen --bump --no-output",

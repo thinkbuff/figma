@@ -1,9 +1,4 @@
-import {
-  docsThemeTokenSource,
-  parseThemeTokenName,
-  type ThemeColorScope,
-  type ThemeTokenName,
-} from './tokens';
+import { docsThemeTokenSource, parseThemeTokenName, type ThemeColorScope, type ThemeTokenName } from './tokens';
 import { semanticUtilities } from './utility-contract';
 
 // Every published token gets utilities through the family rules; the per-mode
@@ -81,12 +76,7 @@ ${normalizedDeclarations.map((declaration) => `  ${declaration}`).join('\n')}
 }`;
 }
 
-function toUtilityName(
-  utilityName: string,
-  scope: ThemeColorScope,
-  suffix: string,
-  withScope: boolean,
-) {
+function toUtilityName(utilityName: string, scope: ThemeColorScope, suffix: string, withScope: boolean) {
   const parts = [utilityName, 'figma'];
 
   if (withScope) {
@@ -129,6 +119,32 @@ function generateSemanticUtilities() {
     .join('\n\n');
 }
 
+function generateScrollbarUtilities() {
+  return [
+    // Uses ::-webkit-scrollbar without `scrollbar-width: thin` because Chromium 121+
+    // disables ::-webkit-scrollbar styling when standard scrollbar-width is set.
+    `@utility scrollbar-figma {
+  &::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: var(--figma-color-scrollbar);
+  }
+}`,
+    `@utility scrollbar-figma-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}`,
+  ].join('\n\n');
+}
+
 export function generateThemeUtilitiesCSS() {
-  return [generateColorUtilities(), generateSemanticUtilities()].join('\n\n');
+  return [generateColorUtilities(), generateSemanticUtilities(), generateScrollbarUtilities()].join('\n\n');
 }
