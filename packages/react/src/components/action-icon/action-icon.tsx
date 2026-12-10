@@ -66,12 +66,7 @@ function ActionIcon({
           'focus:not-focus-visible:outline-0 focus:not-focus-visible:outline-transparent',
           variant === 'secondary' && 'border border-solid border-figma-bordertranslucent',
           disabled
-            ? [
-                'cursor-not-allowed',
-                'icon-figma-disabled',
-                'text-figma-icon-disabled',
-                'fill-figma-icon-disabled',
-              ]
+            ? ['cursor-not-allowed', 'icon-figma-disabled', 'text-figma-icon-disabled', 'fill-figma-icon-disabled']
             : [
                 'hover:bg-figma-bghovertransparent',
                 'focus-visible:outline-figma-border-selected',

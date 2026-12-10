@@ -5,6 +5,5 @@ import { toThemeTokenMap } from './from-tokens';
 export const DevModeLightThemeCSSVariables = toThemeTokenMap(devModeLightTokens);
 export const DevModeDarkThemeCSSVariables = toThemeTokenMap(devModeDarkTokens);
 
-export type DevModeThemeCSSVariables = typeof DevModeLightThemeCSSVariables &
-  typeof DevModeDarkThemeCSSVariables;
+export type DevModeThemeCSSVariables = typeof DevModeLightThemeCSSVariables & typeof DevModeDarkThemeCSSVariables;
 export type DevModeThemeCSSVariableKey = keyof DevModeThemeCSSVariables;

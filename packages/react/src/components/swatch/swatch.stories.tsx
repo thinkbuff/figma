@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import * as ValueField from '../value-field/value-field';
+import { ValueField } from '../value-field';
 import { Swatch } from './swatch';
 
 const meta = {

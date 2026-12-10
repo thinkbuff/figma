@@ -1,19 +1,14 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { Button } from '~/components/button';
 import { Dialog } from '~/components/dialog/index';
 
 import { firstArg } from '../../test-utils';
 
-function Fixture({
-  open,
-  onOpenChange,
-}: {
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
-}) {
+function Fixture({ open, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void }) {
   return (
     <Dialog.Root
       onOpenChange={onOpenChange}
@@ -41,9 +36,7 @@ describe('Dialog', () => {
     await expect.element(dialog).toBeVisible();
     await expect
       .element(dialog)
-      .toContainElement(
-        page.getByText('Make changes to your profile here.').element() as HTMLElement,
-      );
+      .toContainElement(page.getByText('Make changes to your profile here.').element() as HTMLElement);
   });
 
   it('moves focus inside the dialog on open', async () => {

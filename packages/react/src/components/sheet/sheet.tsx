@@ -11,11 +11,7 @@ const SheetClose = SheetPrimitive.Close;
 
 const SheetPortal = SheetPrimitive.Portal;
 
-function SheetOverlay({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof SheetPrimitive.Backdrop>) {
+function SheetOverlay({ className, ref, ...props }: React.ComponentPropsWithRef<typeof SheetPrimitive.Backdrop>) {
   return (
     <SheetPrimitive.Backdrop
       ref={ref}
@@ -87,9 +83,7 @@ const sheetVariants = cva(
 );
 
 export interface SheetContentProps
-  extends
-    React.ComponentPropsWithRef<typeof SheetPrimitive.Popup>,
-    VariantProps<typeof sheetVariants> {
+  extends React.ComponentPropsWithRef<typeof SheetPrimitive.Popup>, VariantProps<typeof sheetVariants> {
   container?: React.ComponentProps<typeof SheetPrimitive.Portal>['container'];
 }
 
@@ -116,9 +110,10 @@ function SheetContent({ className, children, container, side, ref, ...props }: S
 
 SheetContent.displayName = 'SheetContent';
 
-function SheetHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+function SheetHeader({ className, ref, ...props }: React.ComponentPropsWithRef<'div'>) {
   return (
     <div
+      ref={ref}
       className={cn(
         'flex',
         'items-center',
@@ -137,9 +132,10 @@ function SheetHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 
 SheetHeader.displayName = 'SheetHeader';
 
-function SheetFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+function SheetFooter({ className, ref, ...props }: React.ComponentPropsWithRef<'div'>) {
   return (
     <div
+      ref={ref}
       className={cn(
         'flex',
         'items-center',
@@ -158,20 +154,11 @@ function SheetFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
 
 SheetFooter.displayName = 'SheetFooter';
 
-function SheetTitle({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof SheetPrimitive.Title>) {
+function SheetTitle({ className, ref, ...props }: React.ComponentPropsWithRef<typeof SheetPrimitive.Title>) {
   return (
     <SheetPrimitive.Title
       ref={ref}
-      className={addClassName(
-        className,
-        'text-figma',
-        'text-figma-body-medium',
-        'font-figma-strong',
-      )}
+      className={addClassName(className, 'text-figma', 'text-figma-body-medium', 'font-figma-strong')}
       {...props}
     />
   );

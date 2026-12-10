@@ -49,6 +49,7 @@ for (const mod of Object.values(modules)) {
 // story does not apply on its own
 export function renderStory(story: StoryEntry) {
   const element = <story.component />;
+
   return render(
     story.layout === 'centered' ? (
       <div

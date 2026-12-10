@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { Tooltip, TooltipProvider } from '~/components/tooltip/tooltip';
 
@@ -40,6 +41,7 @@ describe('Tooltip', () => {
     await expect
       .poll(async () => {
         await elsewhere.hover();
+
         return content.elements().length === 0;
       })
       .toBe(true);

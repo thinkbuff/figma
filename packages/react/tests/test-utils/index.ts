@@ -1,4 +1,4 @@
-import { page, type Locator, type UserEventClickOptions } from 'vitest/browser';
+import { page, type Locator, type UserEventClickOptions } from 'vite-plus/test/browser';
 
 /**
  * Whether an element is in the "on" state.
@@ -7,10 +7,7 @@ import { page, type Locator, type UserEventClickOptions } from 'vitest/browser';
  * via `aria-pressed` (toggle-style) or `aria-checked` (radio-style).
  */
 export function isOn(element: Element): boolean {
-  return (
-    element.getAttribute('aria-pressed') === 'true' ||
-    element.getAttribute('aria-checked') === 'true'
-  );
+  return element.getAttribute('aria-pressed') === 'true' || element.getAttribute('aria-checked') === 'true';
 }
 
 /**
@@ -29,6 +26,7 @@ export function firstArg<T = unknown>(fn: { mock: { calls: unknown[][] } }): T {
   if (!call) {
     throw new Error('mock was not called');
   }
+
   return call[0] as T;
 }
 
@@ -62,6 +60,7 @@ export function clickOutside() {
  */
 export function isRendered(element: Element): boolean {
   const rect = (element as HTMLElement).getBoundingClientRect();
+
   return (element as HTMLElement).checkVisibility() && rect.width > 1 && rect.height > 1;
 }
 

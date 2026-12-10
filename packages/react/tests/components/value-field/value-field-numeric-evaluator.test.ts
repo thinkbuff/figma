@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { evaluateExpression } from '~/components/value-field/value-field-numeric';
 
@@ -119,10 +119,7 @@ describe('non-percentage inputs containing % and x', () => {
     ['(20% + 5) * -5X', ((displayValue * 20) / 100 + 5) * -(5 * displayValue)],
     ['(20% + 5x) * 5', ((displayValue * 20) / 100 + 5 * displayValue) * 5],
     ['(20x + 5%) * 5', (20 * displayValue + (displayValue * 5) / 100) * 5],
-    [
-      '(20% + 5%) * 5x',
-      ((displayValue * 20) / 100 + (displayValue * 5) / 100) * (displayValue * 5),
-    ],
+    ['(20% + 5%) * 5x', ((displayValue * 20) / 100 + (displayValue * 5) / 100) * (displayValue * 5)],
   ])('evaluates %s to %d', (expression, expected) => {
     expect(evaluateExpression({ expression, displayValue })).toBe(expected);
   });

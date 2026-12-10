@@ -149,8 +149,7 @@ const meta: Meta = {
       table: {
         type: {
           summary: 'number',
-          detail:
-            'The distance in pixels from the anchor. Only available when alignItemWithTrigger is false.',
+          detail: 'The distance in pixels from the anchor. Only available when alignItemWithTrigger is false.',
         },
       },
     },

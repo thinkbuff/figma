@@ -1,6 +1,11 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
-import { createImagePaint, getImagePaintFromCache } from '../../src/image/image-paint';
+import {
+  clearImagePaintCache,
+  createImagePaint,
+  deleteImagePaintFromCache,
+  getImagePaintFromCache,
+} from '~/image/image-paint';
 
 function stubFigma() {
   const createImageAsync = vi.fn<(url: string) => Promise<{ hash: string }>>(async () => ({
@@ -10,6 +15,7 @@ function stubFigma() {
     hash: 'hash-bytes',
   }));
   vi.stubGlobal('figma', { createImageAsync, createImage });
+
   return { createImageAsync, createImage };
 }
 
@@ -45,9 +51,7 @@ describe('createImagePaint', () => {
   it('throws when neither url nor bytes are provided', async () => {
     stubFigma();
 
-    await expect(createImagePaint({ key: 'empty-paint' })).rejects.toThrow(
-      'Either url or bytes must be provided',
-    );
+    await expect(createImagePaint({ key: 'empty-paint' })).rejects.toThrow('Either url or bytes must be provided');
   });
 
   it('lets options override paint defaults', async () => {
@@ -74,5 +78,20 @@ describe('createImagePaint', () => {
     expect(second).toBe(first);
     expect(createImageAsync).toHaveBeenCalledOnce();
     expect(getImagePaintFromCache('cached-paint')).toBe(first);
+  });
+
+  it('deletes a single cache entry and clears all entries', async () => {
+    stubFigma();
+
+    await createImagePaint({ key: 'k-1', url: 'https://example.com/1.png' });
+    await createImagePaint({ key: 'k-2', url: 'https://example.com/2.png' });
+
+    expect(deleteImagePaintFromCache('k-1')).toBe(true);
+    expect(deleteImagePaintFromCache('k-1')).toBe(false);
+    expect(getImagePaintFromCache('k-1')).toBeUndefined();
+    expect(getImagePaintFromCache('k-2')).toBeDefined();
+
+    clearImagePaintCache();
+    expect(getImagePaintFromCache('k-2')).toBeUndefined();
   });
 });

@@ -91,9 +91,7 @@ function Base<V>(props: BaseProps<V>) {
       const oldValue = parseResult.valid ? parseResult.value : valueProp;
       const nudge = event.shiftKey ? bigNudge : smallNudge;
       const amount = event.key === 'ArrowUp' ? nudge : -nudge;
-      const incrementTargets = formatter.getIncrementTargets
-        ? formatter.getIncrementTargets(inputElement)
-        : null;
+      const incrementTargets = formatter.getIncrementTargets ? formatter.getIncrementTargets(inputElement) : null;
       const newValue = formatter.incrementBy(oldValue, amount, incrementTargets);
       submit(formatter.format(newValue));
       // Delegate selection to the next tick to make sure it happens after value is set.
@@ -118,6 +116,7 @@ function Base<V>(props: BaseProps<V>) {
 
     if (!inputElement) {
       scrubValueRef.current = valueProp;
+
       return;
     }
 
@@ -182,11 +181,7 @@ function Base<V>(props: BaseProps<V>) {
       value={inputValue}
       onChange={handleChange}
       disabled={disabledValue}
-      {...mergeProps<'input'>(
-        { onBlur: handleBlur, onKeyDown: handleKeyDown },
-        selectOnClickProps,
-        fieldProps,
-      )}
+      {...mergeProps<'input'>({ onBlur: handleBlur, onKeyDown: handleKeyDown }, selectOnClickProps, fieldProps)}
     />
   );
 }

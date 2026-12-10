@@ -8,6 +8,5 @@ import { toThemeTokenMap } from './from-tokens';
 export const FigmaLightThemeCSSVariables = toThemeTokenMap(figmaLightTokens);
 export const FigmaDarkThemeCSSVariables = toThemeTokenMap(figmaDarkTokens);
 
-export type FigmaThemeCSSVariables = typeof FigmaLightThemeCSSVariables &
-  typeof FigmaDarkThemeCSSVariables;
+export type FigmaThemeCSSVariables = typeof FigmaLightThemeCSSVariables & typeof FigmaDarkThemeCSSVariables;
 export type FigmaThemeCSSVariableKey = keyof FigmaThemeCSSVariables;

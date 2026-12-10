@@ -82,9 +82,7 @@ function Feedback() {
           variant="secondary"
           onClick={() => {
             toast.promise(
-              new Promise<{ name: string }>((resolve) =>
-                setTimeout(() => resolve({ name: 'Figma' }), 2000),
-              ),
+              new Promise<{ name: string }>((resolve) => setTimeout(() => resolve({ name: 'Figma' }), 2000)),
               {
                 loading: 'Loading…',
                 success: (data) => `${data.name} toast has been added`,
@@ -113,9 +111,7 @@ function Feedback() {
             key={color}
             color={color}
           >
-            <VisualBell.Label icon={<DrawIcon size="6" />}>
-              Spotlight on Tim Van Damme
-            </VisualBell.Label>
+            <VisualBell.Label icon={<DrawIcon size="6" />}>Spotlight on Tim Van Damme</VisualBell.Label>
             <VisualBell.Actions>
               <VisualBell.Action>Follow</VisualBell.Action>
             </VisualBell.Actions>
@@ -194,16 +190,7 @@ function Avatars() {
   );
 }
 
-const badgeColors = [
-  'default',
-  'brand',
-  'component',
-  'danger',
-  'warning',
-  'success',
-  'selected',
-  'figjam',
-] as const;
+const badgeColors = ['default', 'brand', 'component', 'danger', 'warning', 'success', 'selected', 'figjam'] as const;
 
 function Badges() {
   return (

@@ -16,6 +16,7 @@ export function supportsStroke(
   | StampNode
   | StarNode
   | TextNode
+  | TextPathNode
   | VectorNode
   | WashiTapeNode {
   return (
@@ -34,6 +35,7 @@ export function supportsStroke(
     node.type === 'STAMP' ||
     node.type === 'STAR' ||
     node.type === 'TEXT' ||
+    node.type === 'TEXT_PATH' ||
     node.type === 'VECTOR' ||
     node.type === 'WASHI_TAPE'
   );

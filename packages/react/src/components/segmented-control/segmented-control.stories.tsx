@@ -1,12 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import {
-  AlignHorizontalCenterIcon,
-  AlignLeftIcon,
-  AlignRightIcon,
-  MinusIcon,
-  TextAlignJustifiedIcon,
-} from '~/icons';
+import { AlignHorizontalCenterIcon, AlignLeftIcon, AlignRightIcon, MinusIcon, TextAlignJustifiedIcon } from '~/icons';
 
 import { SegmentedControl, SegmentedControlItem, SegmentedControlText } from './segmented-control';
 

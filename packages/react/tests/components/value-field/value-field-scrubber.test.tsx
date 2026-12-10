@@ -1,7 +1,8 @@
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page } from 'vite-plus/test/browser';
+
 import { useState, type ReactNode } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
 
 import { ValueField } from '~/components/value-field';
 import type { NumericProps } from '~/components/value-field/value-field-numeric';
@@ -317,8 +318,7 @@ describe('ValueField.Scrubber', () => {
 });
 
 function TestField(props: TestFieldProps) {
-  const { initialValue, onChange, rootDisabled, scrubberChildren, scrubberProps, ...numericProps } =
-    props;
+  const { initialValue, onChange, rootDisabled, scrubberChildren, scrubberProps, ...numericProps } = props;
   const [value, setValue] = useState(initialValue);
 
   function handleChange(nextValue: number) {
@@ -453,10 +453,7 @@ function createPointerEvent(type: string, init: TestPointerEventInit = {}) {
 }
 
 function mockPointerLock() {
-  const requestPointerLockDescriptor = Object.getOwnPropertyDescriptor(
-    document.body,
-    'requestPointerLock',
-  );
+  const requestPointerLockDescriptor = Object.getOwnPropertyDescriptor(document.body, 'requestPointerLock');
   const exitPointerLockDescriptor = Object.getOwnPropertyDescriptor(document, 'exitPointerLock');
 
   Object.defineProperty(document.body, 'requestPointerLock', {
@@ -477,6 +474,7 @@ function mockPointerLock() {
 function restoreProperty(target: object, key: string, descriptor: PropertyDescriptor | undefined) {
   if (descriptor) {
     Object.defineProperty(target, key, descriptor);
+
     return;
   }
 

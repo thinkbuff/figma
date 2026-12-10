@@ -12,7 +12,7 @@ const menuContentClassName = [
   'min-w-20',
   'border-none',
   'p-2',
-  'max-h-(--available-height) overflow-y-auto',
+  'max-h-[min(var(--available-height),calc(100vh-2rem))] overflow-y-auto scrollbar-figma',
 ];
 
 const menuItemClassName = [
@@ -49,8 +49,7 @@ const menuScrollButtonClassName =
 
 const menuItemTrailClassName = 'ml-auto flex items-center pl-6 text-figma-menu-secondary';
 
-const menuItemBadgeClassName =
-  'flex h-5 items-center rounded-figma-md bg-figma-toolbar px-1.5 text-figma-onbrand';
+const menuItemBadgeClassName = 'flex h-5 items-center rounded-figma-md bg-figma-toolbar px-1.5 text-figma-onbrand';
 
 const menuItemCheckClassName = 'flex size-4 items-center justify-center icon-figma-menu';
 

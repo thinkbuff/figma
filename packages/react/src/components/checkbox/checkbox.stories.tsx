@@ -33,6 +33,7 @@ const meta = {
         onCheckedChange={(value) => {
           if (indeterminate && value) {
             updateArgs({ indeterminate: false, checked: value });
+
             return;
           }
 
@@ -69,6 +70,7 @@ export const Variants: Story = {
   render: function Render(args) {
     const [{ checked }, updateArgs] = useArgs();
     const variants = ['default', 'muted', 'ghost'] as const;
+
     return (
       <div className="flex flex-col gap-3">
         {variants.map((variant) => (
@@ -93,6 +95,7 @@ export const Variants: Story = {
 export const WithDescription: Story = {
   render: function Render(args) {
     const [{ checked }, updateArgs] = useArgs();
+
     return (
       <div className="flex w-64 items-start gap-2">
         <Checkbox
@@ -105,8 +108,7 @@ export const WithDescription: Story = {
         <div className="flex flex-col">
           <Label htmlFor="checkbox-desc">Off, Normal + Muted</Label>
           <span className="text-figma-body-medium text-figma-secondary">
-            Helpful description of the setting which may briefly highlight side effects or
-            conditions of the setting.
+            Helpful description of the setting which may briefly highlight side effects or conditions of the setting.
           </span>
         </div>
       </div>

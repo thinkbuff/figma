@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { Checkbox } from '~/components/checkbox/checkbox';
 import { Label } from '~/components/label';
@@ -42,9 +43,7 @@ describe('Checkbox', () => {
       />,
     );
 
-    await expect
-      .element(page.getByRole('checkbox', { name: 'Accept' }))
-      .toHaveAttribute('aria-checked', 'true');
+    await expect.element(page.getByRole('checkbox', { name: 'Accept' })).toHaveAttribute('aria-checked', 'true');
   });
 
   it('reports aria-checked="mixed" when indeterminate', async () => {
@@ -55,9 +54,7 @@ describe('Checkbox', () => {
       />,
     );
 
-    await expect
-      .element(page.getByRole('checkbox', { name: 'Accept' }))
-      .toHaveAttribute('aria-checked', 'mixed');
+    await expect.element(page.getByRole('checkbox', { name: 'Accept' })).toHaveAttribute('aria-checked', 'mixed');
   });
 
   it('does not toggle when disabled', async () => {

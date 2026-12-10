@@ -8,42 +8,37 @@
   "type": "module",
   "scripts": {
     "clean": "pnpm run -r clean && rm -rf node_modules",
-    "lint": "vp lint",
-    "lint:fix": "vp lint --fix",
+    "lint": "vp lint --deny-warnings",
+    "lint:fix": "vp lint --fix --deny-warnings",
     "fmt": "vp fmt",
     "fmt:check": "vp fmt --check",
     "deps": "taze -r -I -l",
-    "check": "vp check",
-    "typecheck": "pnpm run -r typecheck",
+    "check": "vp check --deny-warnings",
+    "typecheck": "pnpm run -r typecheck && tsc -p scripts/tsconfig.json --noEmit",
     "build": "pnpm run -r build",
     "test": "pnpm -r test",
     "test:visual": "pnpm -F @thinkbuff/figma-react test:visual",
     "test:visual:update": "pnpm -F @thinkbuff/figma-react test:visual:update",
-    "vrt:diff": "tsx scripts/vrt-diff.ts",
-    "pages:build": "tsx scripts/pages.ts build",
-    "pages:preview": "tsx scripts/pages.ts preview",
-    "pages:serve": "tsx scripts/pages.ts serve",
+    "vrt:diff": "vpx scripts/vrt-diff.ts",
+    "pages:build": "vpx scripts/pages.ts build",
+    "pages:preview": "vpx scripts/pages.ts preview",
+    "pages:serve": "vpx scripts/pages.ts serve",
     "storybook": "pnpm -F @thinkbuff/figma-react storybook",
-    "release": "changelogen --release --no-commit --no-tag --no-github && tsx scripts/update-version.ts",
+    "playground": "pnpm -F playground dev",
+    "release": "vpx scripts/release.ts",
     "postinstall": "pnpm -F @thinkbuff/figma-theme build",
-    "prepare": "simple-git-hooks",
+    "prepare": "vp config",
     "tokens:import": "pnpm -F @thinkbuff/figma-theme tokens:import"
   },
   "devDependencies": {
     "@commitlint/cli": "catalog:cli",
     "@commitlint/config-conventional": "catalog:cli",
+    "@thinkbuff/oxc-config": "catalog:toolchain",
     "@types/node": "catalog:types",
     "changelogen": "catalog:cli",
-    "glob": "catalog:toolchain",
-    "simple-git-hooks": "catalog:cli",
     "taze": "catalog:cli",
-    "tsx": "catalog:cli",
     "typescript": "catalog:toolchain",
     "vite-plus": "catalog:toolchain"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "vp staged",
-    "commit-msg": "pnpm commitlint --edit ${1}"
   },
   "commitlint": {
     "extends": [
@@ -53,5 +48,5 @@
   "engines": {
     "node": ">=24.21.0"
   },
-  "packageManager": "pnpm@12.15.0"
+  "packageManager": "pnpm@12.28.0"
 }

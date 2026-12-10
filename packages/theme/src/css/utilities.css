@@ -13109,3 +13109,24 @@
 @utility ring-offset-figma {
   --tw-ring-offset-color: var(--figma-color-bg);
 }
+
+@utility scrollbar-figma {
+  &::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background-color: var(--figma-color-scrollbar);
+  }
+}
+
+@utility scrollbar-figma-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

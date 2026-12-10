@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { AlertDialog } from '~/components/alert-dialog/index';
 import { Button } from '~/components/button';
@@ -31,9 +32,7 @@ describe('AlertDialog', () => {
 
     await userEvent.click(page.getByRole('button', { name: 'Delete account' }));
 
-    await expect
-      .element(page.getByRole('alertdialog', { name: 'Are you absolutely sure?' }))
-      .toBeVisible();
+    await expect.element(page.getByRole('alertdialog', { name: 'Are you absolutely sure?' })).toBeVisible();
   });
 
   it('closes on Cancel', async () => {

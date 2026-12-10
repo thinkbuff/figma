@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { DropdownMenu } from '~/components/dropdown-menu/index';
 
@@ -138,9 +139,7 @@ describe('DropdownMenu', () => {
 
     await userEvent.click(page.getByRole('button', { name: 'Open menu' }));
 
-    await expect
-      .element(page.getByRole('menuitemradio', { name: 'Layout B' }))
-      .toHaveAttribute('aria-checked', 'true');
+    await expect.element(page.getByRole('menuitemradio', { name: 'Layout B' })).toHaveAttribute('aria-checked', 'true');
     await expect
       .element(page.getByRole('menuitemradio', { name: 'Layout A' }))
       .toHaveAttribute('aria-checked', 'false');

@@ -152,16 +152,11 @@ function LinkTooltipItem({ icon, className, children, ref, ...props }: LinkToolt
   return (
     <div
       ref={ref}
-      className={cn(
-        'flex h-6 items-stretch overflow-hidden rounded-figma-md icon-figma-tooltip-secondary',
-        className,
-      )}
+      className={cn('flex h-6 items-stretch overflow-hidden rounded-figma-md icon-figma-tooltip-secondary', className)}
       {...props}
     >
       {icon ? <span className="flex w-6 shrink-0 items-center justify-center">{icon}</span> : null}
-      <div className="flex items-stretch [&>*+*]:border-l [&>*+*]:border-figma-tooltip">
-        {children}
-      </div>
+      <div className="flex items-stretch [&>*+*]:border-l [&>*+*]:border-figma-tooltip">{children}</div>
     </div>
   );
 }
@@ -178,13 +173,7 @@ interface LinkTooltipActionProps extends React.ComponentPropsWithRef<'button'> {
   strong?: boolean;
 }
 
-function LinkTooltipAction({
-  className,
-  children,
-  strong = false,
-  ref,
-  ...props
-}: LinkTooltipActionProps) {
+function LinkTooltipAction({ className, children, strong = false, ref, ...props }: LinkTooltipActionProps) {
   return (
     <button
       ref={ref}

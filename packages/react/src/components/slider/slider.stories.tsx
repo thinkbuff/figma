@@ -27,8 +27,7 @@ const meta = {
         defaultValue: { summary: '[0]' },
         type: {
           summary: 'number[]',
-          detail:
-            'The controlled value of the slider. Must be used in conjunction with onValueChange.',
+          detail: 'The controlled value of the slider. Must be used in conjunction with onValueChange.',
         },
       },
     },
@@ -92,6 +91,7 @@ const meta = {
   },
   render: function Render(args) {
     const [{ value }, updateArgs] = useArgs();
+
     return (
       <div className="min-h-60 min-w-60 flex items-center justify-center">
         <Slider
@@ -174,6 +174,7 @@ export const CustomStyle: Story = {
     const [{ value: values }, updateArgs] = useArgs<{
       value: number[];
     }>();
+
     return (
       <div className="min-h-60 min-w-60 flex items-center justify-center">
         <SliderRoot

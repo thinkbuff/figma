@@ -17,7 +17,7 @@ const palette = {
 type AvatarColor = keyof typeof palette;
 
 const sizes = {
-  small: 'size-4 text-figma-body-small leading-figma-body-small font-figma-strong',
+  small: 'size-4 text-figma-body-small font-figma-strong',
   default: 'size-6 text-figma-body-large font-figma-default',
   large: 'size-8 text-figma-body-large font-figma-strong',
 } as const;
@@ -72,6 +72,7 @@ function Avatar({
   ) : (
     (children ?? name?.charAt(0).toUpperCase() ?? '')
   );
+
   return (
     <span
       ref={ref}
@@ -81,11 +82,7 @@ function Avatar({
       className={cn(
         'inline-flex select-none items-center justify-center overflow-hidden leading-none',
         sizes[size],
-        shape === 'circle'
-          ? 'rounded-full'
-          : size === 'small'
-            ? 'rounded-figma-sm'
-            : 'rounded-figma-md',
+        shape === 'circle' ? 'rounded-full' : size === 'small' ? 'rounded-figma-sm' : 'rounded-figma-md',
         !src && (disabled ? 'bg-figma-tertiary text-figma' : palette[color]),
         className,
       )}

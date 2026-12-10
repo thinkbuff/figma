@@ -1,12 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useArgs } from 'storybook/preview-api';
 
-import {
-  AlignHorizontalCenterIcon,
-  AlignLeftIcon,
-  AlignRightIcon,
-  TextAlignJustifiedIcon,
-} from '~/icons';
+import { AlignHorizontalCenterIcon, AlignLeftIcon, AlignRightIcon, TextAlignJustifiedIcon } from '~/icons';
 
 import { Tooltip, TooltipProvider } from '../tooltip';
 import { ToggleGroup, ToggleGroupItem, ToggleGroupText } from './toggle-group';
@@ -51,6 +46,7 @@ const meta = {
         icon: <span className="icon-[tabler--arrow-back]"></span>,
       },
     ];
+
     return (
       <ToggleGroup
         {...args}
@@ -107,6 +103,7 @@ export const Multiple: Story = {
         icon: <span className="icon-[tabler--underline]"></span>,
       },
     ];
+
     return (
       <ToggleGroup
         {...args}
@@ -156,6 +153,7 @@ export const WithTooltip: Story = {
         icon: <span className="icon-[tabler--underline]"></span>,
       },
     ];
+
     return (
       <TooltipProvider delay={200}>
         <ToggleGroup

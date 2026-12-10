@@ -3,6 +3,15 @@ name: pages
 on:
   push:
     branches: [main]
+    paths:
+      - packages/theme/**
+      - packages/react/**
+      - playground/**
+      - scripts/pages.ts
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions:

@@ -6,10 +6,7 @@ import { Base, type BaseProps } from './value-field-base';
 
 const MAX_SUPPORTED_PRECISION = 15;
 
-type NumericProps = Omit<
-  BaseProps<number>,
-  'value' | 'onChange' | 'formatter' | 'min' | 'max' | 'type'
-> & {
+type NumericProps = Omit<BaseProps<number>, 'value' | 'onChange' | 'formatter' | 'min' | 'max' | 'type'> & {
   /**
    * The numeric value of the input.
    */
@@ -93,20 +90,10 @@ function Numeric({
   );
 }
 
-type FormatterOptions = Pick<
-  NumericProps,
-  'min' | 'max' | 'targetRange' | 'precision' | 'suffix' | 'allowedUnits'
->;
+type FormatterOptions = Pick<NumericProps, 'min' | 'max' | 'targetRange' | 'precision' | 'suffix' | 'allowedUnits'>;
 
 function createFormatter(options: FormatterOptions = {}): Formatter<number> {
-  const {
-    min,
-    max,
-    targetRange,
-    precision = MAX_SUPPORTED_PRECISION,
-    suffix,
-    allowedUnits = [],
-  } = options;
+  const { min, max, targetRange, precision = MAX_SUPPORTED_PRECISION, suffix, allowedUnits = [] } = options;
   const { toDisplayValue, fromDisplayValue } = getValueTransformers({ min, max, targetRange });
 
   return {
@@ -119,6 +106,7 @@ function createFormatter(options: FormatterOptions = {}): Formatter<number> {
           allowedUnits,
         });
         const rounded = roundTo(precision, evaluated);
+
         return {
           valid: true,
           value: clampRange(fromDisplayValue(rounded), { min, max }),
@@ -129,6 +117,7 @@ function createFormatter(options: FormatterOptions = {}): Formatter<number> {
     },
     format: (value: number) => {
       const clamped = clampRange(value, { min, max });
+
       return toValueString(roundTo(precision, toDisplayValue(clamped)), suffix);
     },
     incrementBy(value: number, amount: number) {
@@ -183,6 +172,7 @@ function normalize(sourceRange: [number, number], targetRange: [number, number])
 
 function roundTo(precision: number, value: number) {
   const factor = 10 ** precision;
+
   return Math.round(value * factor) / factor;
 }
 
@@ -237,6 +227,7 @@ function evaluateExpression(params: {
   if (result === null) {
     throw new Error('Invalid expression.');
   }
+
   return result;
 }
 

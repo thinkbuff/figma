@@ -21,6 +21,7 @@ const SliderValuesContext = createContext<SliderValuesContextValue>({ min: 0, va
 function getSnappedValue(value: number, hints: number[] | undefined, min: number, max: number) {
   const snappingFactor = ((max - min) / 100) * SNAP_PERCENTAGE_THRESHOLD;
   const closestHint = hints?.find((hint) => Math.abs(hint - value) <= snappingFactor);
+
   return typeof closestHint === 'number' ? closestHint : value;
 }
 
@@ -53,9 +54,7 @@ function SliderRoot({
 }: SliderRootProps) {
   // In uncontrolled usage Base UI keeps the value internally — mirror it so
   // the context below always reflects the resolved range.
-  const [mirroredValue, setMirroredValue] = useState<number | readonly number[] | undefined>(
-    defaultValue,
-  );
+  const [mirroredValue, setMirroredValue] = useState<number | readonly number[] | undefined>(defaultValue);
   const values = toArray(value ?? mirroredValue ?? min);
 
   return (
@@ -127,11 +126,7 @@ function SliderTrack({
 
 SliderTrack.displayName = 'SliderTrack';
 
-function SliderRange({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof SliderPrimitive.Indicator>) {
+function SliderRange({ className, ref, ...props }: React.ComponentPropsWithRef<typeof SliderPrimitive.Indicator>) {
   const { min, values } = useContext(SliderValuesContext);
   // The track bleeds 8px past the value domain so the hollow thumb at the
   // extremes still sits on the rail; the fill must reach -8 on the min side
@@ -139,6 +134,7 @@ function SliderRange({
   // under the thumb's 4px hollow center. On an empty range the indicator is
   // zero-size and the bleed alone would still paint a stub — skip it.
   const empty = values.length === 1 ? values[0] <= min : values[values.length - 1] <= values[0];
+
   return (
     <SliderPrimitive.Indicator
       className={addClassName(
@@ -161,11 +157,7 @@ function SliderRange({
 
 SliderRange.displayName = 'SliderRange';
 
-function SliderThumb({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof SliderPrimitive.Thumb>) {
+function SliderThumb({ className, ref, ...props }: React.ComponentPropsWithRef<typeof SliderPrimitive.Thumb>) {
   return (
     <SliderPrimitive.Thumb
       className={addClassName(
@@ -204,15 +196,14 @@ interface SliderHintProps {
 function SliderHint({ hint, baseValue, min, max, orientation = 'horizontal' }: SliderHintProps) {
   const offset = ((hint - min) / (max - min)) * 100;
   const horizontal = orientation !== 'vertical';
+
   return (
     <span
       data-hint=""
       data-orientation={orientation}
       className={cn(
         'pointer-events-none absolute block size-1 rounded-full bg-figma-icon-tertiary',
-        horizontal
-          ? 'top-1/2 -translate-y-1/2 -translate-x-1/2'
-          : 'left-1/2 -translate-x-1/2 translate-y-1/2',
+        horizontal ? 'top-1/2 -translate-y-1/2 -translate-x-1/2' : 'left-1/2 -translate-x-1/2 translate-y-1/2',
         hint === baseValue && 'bg-figma-icon',
       )}
       style={horizontal ? { left: `${offset}%` } : { bottom: `${offset}%` }}
@@ -249,10 +240,8 @@ interface SliderProps extends React.ComponentPropsWithRef<typeof SliderRoot> {
    * UI3 "Slider Color" / "Slider Gradient" presentation:
    *
    * - `'hue'` paints the spectrum track and derives the thumb's inner color disc from the value.
-   * - `'opacity'` paints a checkerboard fading into `fill`; the thumb disc shows `fill` at the
-   *   value's alpha.
-   * - `'gradient'` renders `fill` on the track and square chit.24-style thumbs (spec's gradient stop
-   *   handles).
+   * - `'opacity'` paints a checkerboard fading into `fill`; the thumb disc shows `fill` at the value's alpha.
+   * - `'gradient'` renders `fill` on the track and square chit.24-style thumbs (spec's gradient stop handles).
    */
   variant?: 'hue' | 'opacity' | 'gradient';
   /**
@@ -299,9 +288,7 @@ function Slider({
   // into Base UI's internal state.
   const isControlled = valueProp !== undefined;
   const [innerValue, setInnerValue] = useState<number | number[]>(() =>
-    typeof defaultValue === 'number' || defaultValue === undefined
-      ? (defaultValue ?? min)
-      : [...defaultValue],
+    typeof defaultValue === 'number' || defaultValue === undefined ? (defaultValue ?? min) : [...defaultValue],
   );
   const value = isControlled ? valueProp : innerValue;
   const values = toArray(value);
@@ -323,12 +310,11 @@ function Slider({
         if (!isControlled) {
           setInnerValue(snapped);
         }
+
         onValueChange?.(snapped, details);
       }}
       onValueCommitted={
-        onValueCommitted
-          ? (next, details) => onValueCommitted(snapValue(next, hints, min, max), details)
-          : undefined
+        onValueCommitted ? (next, details) => onValueCommitted(snapValue(next, hints, min, max), details) : undefined
       }
     >
       <SliderTrack
@@ -351,19 +337,17 @@ function Slider({
       </SliderTrack>
       {values.map((v: number, index: number) => {
         const thumbFill = thumbFills?.[index] ?? trackFill;
+
         return (
           <SliderThumb
             key={index}
             index={index}
             className={cn(
               v === baseValue && 'bg-figma-icon-onbrand',
-              (variant || v === baseValue) &&
-                variant !== 'gradient' &&
-                'flex items-center justify-center',
+              (variant || v === baseValue) && variant !== 'gradient' && 'flex items-center justify-center',
               variant === 'gradient' &&
                 'group/thumb size-4 border-0 bg-transparent shadow-none focus-visible:outline-0 after:hidden',
-              modified &&
-                'border bg-figma shadow-figma-elevation-300 flex items-center justify-center',
+              modified && 'border bg-figma shadow-figma-elevation-300 flex items-center justify-center',
             )}
           >
             {modified && variant !== 'gradient' && (

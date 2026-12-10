@@ -30,6 +30,7 @@ const meta = {
   },
   render: function Render(args) {
     const [{ pressed }, updateArgs] = useArgs();
+
     return (
       <Toggle
         {...args}

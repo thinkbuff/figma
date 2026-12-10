@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import {
   generateThemeVariablesCSS,
@@ -8,8 +8,8 @@ import {
   FigmaDarkThemeCSSVariables,
   FigmaLightThemeCSSVariables,
   SharedFoundationVariables,
-} from '../../src/theme/index';
-import { docsThemeTokenSource } from '../../src/theme/tokens';
+} from '~/theme';
+import { docsThemeTokenSource } from '~/theme/tokens';
 
 describe('@thinkbuff/figma-theme', () => {
   it('keeps complete per-mode token maps', () => {
@@ -25,84 +25,82 @@ describe('@thinkbuff/figma-theme', () => {
     expect(css).toContain('@theme {');
     expect(css).toContain(':root, html.figma-light, .figma-light');
     expect(css).toContain('html.figma-dark, .figma-dark');
-    expect(css).toContain(
-      `--figma-color-bg-brand: ${FigmaLightThemeCSSVariables['--figma-color-bg-brand']};`,
-    );
-    expect(css).toContain(
-      `--figma-color-text: ${FigmaDarkThemeCSSVariables['--figma-color-text']};`,
-    );
+    expect(css).toContain(`--figma-color-bg-brand: ${FigmaLightThemeCSSVariables['--figma-color-bg-brand']};`);
+    expect(css).toContain(`--figma-color-text: ${FigmaDarkThemeCSSVariables['--figma-color-text']};`);
     expect(css).toContain(`--figma-radius-md: ${SharedFoundationVariables['--figma-radius-md']};`);
-    expect(css).toContain(
-      `--font-figma: ${SharedFoundationVariables['--figma-font-family-default']};`,
-    );
-    expect(css).toContain(
-      `--font-weight-figma-default: ${SharedFoundationVariables['--figma-font-weight-default']};`,
-    );
-    expect(css).toContain(
-      `--text-figma-body-medium: ${SharedFoundationVariables['--figma-font-size-body-medium']};`,
-    );
-    expect(css).toContain(
-      `--leading-figma-body-medium: ${SharedFoundationVariables['--figma-line-height-body-medium']};`,
-    );
-    expect(css).toContain(
-      `--tracking-figma-body-medium: ${SharedFoundationVariables['--figma-letter-spacing-body-medium']};`,
-    );
+    expect(css).toContain(`--font-figma: ${SharedFoundationVariables['--figma-font-family-default']};`);
+    expect(css).toContain(`--font-weight-figma-default: ${SharedFoundationVariables['--figma-font-weight-default']};`);
+    expect(css).toContain(`--text-figma-body-medium: ${SharedFoundationVariables['--figma-font-size-body-medium']};`);
+    expect(css).not.toContain('--leading-figma-body-medium');
+    expect(css).not.toContain('--tracking-figma-body-medium');
     expect(css).toContain(`--radius-figma-md: ${SharedFoundationVariables['--figma-radius-md']};`);
     expect(css).toContain(`--spacing-figma-0: ${SharedFoundationVariables['--figma-space-0']};`);
     expect(css).not.toContain('--figma-font-size-sm');
     expect(css).not.toContain('--text-figma-xs:');
-    expect(css).toContain(
-      `--font-figma-code: ${SharedFoundationVariables['--figma-font-family-code']};`,
-    );
+    expect(css).toContain(`--font-figma-code: ${SharedFoundationVariables['--figma-font-family-code']};`);
+    expect(css).toContain(`--font-figma-display: ${SharedFoundationVariables['--figma-font-family-display']};`);
   });
 
   it('generates figjam variables for the figjam scope', () => {
     const css = generateThemeVariablesCSS('figjam');
 
     expect(css).toContain('@theme {');
-    expect(css).toContain(
-      '.figjam, .figma-light .figjam, .figjam .figma-light, .figjam.figma-light',
-    );
+    expect(css).toContain('.figjam, .figma-light .figjam, .figjam .figma-light, .figjam.figma-light');
     expect(css).toContain('.figma-dark .figjam, .figjam .figma-dark, .figjam.figma-dark');
     expect(css).not.toContain(':root');
-    expect(css).toContain(
-      `--figma-color-bg-brand: ${FigJamLightThemeCSSVariables['--figma-color-bg-brand']};`,
-    );
+    expect(css).toContain(`--figma-color-bg-brand: ${FigJamLightThemeCSSVariables['--figma-color-bg-brand']};`);
   });
 
   it('ships css entry files with matching imports and generated token values', () => {
+    const foundationCss = readFileSync(new URL('../../src/css/foundation.css', import.meta.url), 'utf8');
+    const baseCss = readFileSync(new URL('../../src/css/base.css', import.meta.url), 'utf8');
+    const figmaBaseCss = readFileSync(new URL('../../src/css/figma-base.css', import.meta.url), 'utf8');
     const figmaCss = readFileSync(new URL('../../src/css/figma.css', import.meta.url), 'utf8');
     const figjamCss = readFileSync(new URL('../../src/css/figjam.css', import.meta.url), 'utf8');
     const indexCss = readFileSync(new URL('../../src/css/index.css', import.meta.url), 'utf8');
-    const figmaThemeCss = readFileSync(
-      new URL('../../src/css/figma-theme.css', import.meta.url),
-      'utf8',
-    );
-    const figjamThemeCss = readFileSync(
-      new URL('../../src/css/figjam-theme.css', import.meta.url),
-      'utf8',
-    );
-    const utilitiesCss = readFileSync(
-      new URL('../../src/css/utilities.css', import.meta.url),
-      'utf8',
-    );
+    const figmaThemeCss = readFileSync(new URL('../../src/css/figma-theme.css', import.meta.url), 'utf8');
+    const figjamThemeCss = readFileSync(new URL('../../src/css/figjam-theme.css', import.meta.url), 'utf8');
+    const preflightCss = readFileSync(new URL('../../src/css/preflight.css', import.meta.url), 'utf8');
+    const utilitiesCss = readFileSync(new URL('../../src/css/utilities.css', import.meta.url), 'utf8');
 
-    expect(figmaCss).toContain(`@import './figma-theme.css';`);
-    expect(figmaCss).toContain(`@import './utilities.css';`);
+    expect(foundationCss).toContain('@theme {');
+    expect(foundationCss).toContain('@theme inline {');
+    expect(foundationCss).toContain('--font-figma-display:');
+    expect(figmaBaseCss).toContain(`@import './figma-theme.css';`);
+    expect(figmaBaseCss).toContain(`@import './utilities.css';`);
+    expect(figmaBaseCss).toContain('@custom-variant dark (&:where(.figma-dark, .figma-dark *));');
+    expect(figmaBaseCss).not.toContain('preflight');
     expect(figmaCss).toContain(`@import './preflight.css' layer(base);`);
+    expect(figmaCss).toContain(`@import './figma-base.css';`);
     expect(figjamCss).toContain(':root, .figjam');
+    expect(figjamCss).toContain(`@import './foundation.css';`);
     expect(figjamCss).toContain(`@import './utilities.css';`);
-    expect(indexCss).toContain(`@import './figma-theme.css';`);
-    expect(indexCss).toContain(`@import './figjam-theme.css';`);
-    expect(indexCss).toContain(`@import './devmode-theme.css';`);
-    expect(indexCss).toContain(`@import './slides-theme.css';`);
-    expect(indexCss).toContain('@custom-variant dark (&:where(.figma-dark, .figma-dark *));');
+    expect(figjamCss).toContain('@custom-variant dark (&:where(.figma-dark, .figma-dark *));');
+    expect(baseCss).toContain(`@import './foundation.css';`);
+    expect(baseCss).toContain(`@import './figma-theme.css';`);
+    expect(baseCss).toContain(`@import './figjam-theme.css';`);
+    expect(baseCss).toContain(`@import './devmode-theme.css';`);
+    expect(baseCss).toContain(`@import './slides-theme.css';`);
+    expect(baseCss).toContain(`@import './utilities.css';`);
+    expect(baseCss).toContain('@custom-variant dark (&:where(.figma-dark, .figma-dark *));');
+    expect(baseCss).not.toContain('preflight');
+    expect(indexCss).toContain(`@import './preflight.css' layer(base);`);
+    expect(indexCss).toContain(`@import './base.css';`);
+    expect(figmaThemeCss).toContain(`@import './foundation.css';`);
+    expect(figmaThemeCss).not.toContain('@theme {');
     expect(figmaThemeCss).toContain(
       `--figma-color-bg-brand: ${FigmaLightThemeCSSVariables['--figma-color-bg-brand']};`,
     );
+    expect(figjamThemeCss).toContain(`@import './foundation.css';`);
+    expect(figjamThemeCss).not.toContain('@theme {');
     expect(figjamThemeCss).toContain(
       `--figma-color-bg-brand: ${FigJamLightThemeCSSVariables['--figma-color-bg-brand'] as string};`,
     );
+    expect(preflightCss).toContain('font-family: var(--figma-font-family-default);');
+    expect(preflightCss).toContain(':where(button, input, textarea, select, a):focus-visible');
+    expect(utilitiesCss).toContain('@utility scrollbar-figma {');
+    expect(utilitiesCss).toContain('@utility scrollbar-figma-none {');
+    expect(utilitiesCss).not.toContain('scrollbar-width: thin');
     expect(utilitiesCss).toContain('@utility text-figma-icon {');
     expect(utilitiesCss).toContain('@utility border-figma-bg-brand {');
     expect(utilitiesCss).toContain('@utility text-figma-menu {');
@@ -148,8 +146,8 @@ describe('UI3 theme tokens', () => {
       expect(css).toContain(`--text-figma-${name}: ${size};`);
       expect(css).toContain(`--text-figma-${name}--line-height: ${lineHeight};`);
       expect(css).toContain(`--text-figma-${name}--letter-spacing: ${letterSpacing};`);
-      expect(css).toContain(`--leading-figma-${name}: ${lineHeight};`);
-      expect(css).toContain(`--tracking-figma-${name}: ${letterSpacing};`);
+      expect(css).not.toContain(`--leading-figma-${name}:`);
+      expect(css).not.toContain(`--tracking-figma-${name}:`);
     }
   });
 
@@ -166,6 +164,7 @@ describe('UI3 theme tokens', () => {
     ]) {
       expect(css).toContain(`--text-figma-${name}--font-weight: 550;`);
     }
+
     for (const name of ['body-small', 'body-medium', 'body-large', 'heading-display']) {
       expect(css).not.toContain(`--text-figma-${name}--font-weight`);
     }
@@ -215,10 +214,9 @@ describe('UI3 theme tokens', () => {
 
     const inlineTheme = css.split('@theme inline {')[1].split('}')[0];
     for (const level of ['100', '200', '300', '400', '500']) {
-      expect(inlineTheme).toContain(
-        `--shadow-figma-elevation-${level}: var(--figma-elevation-${level});`,
-      );
+      expect(inlineTheme).toContain(`--shadow-figma-elevation-${level}: var(--figma-elevation-${level});`);
     }
+
     expect(inlineTheme).toContain('--shadow-figma-tooltip: var(--figma-elevation-300);');
     expect(inlineTheme).toContain('--shadow-figma-menu: var(--figma-elevation-400);');
     expect(inlineTheme).toContain('--shadow-figma-modal: var(--figma-elevation-500);');
@@ -232,22 +230,16 @@ describe('UI3 theme tokens', () => {
 });
 
 describe('standalone editor entries', () => {
-  it.each(['figjam', 'devmode', 'slides'] as const)(
-    'emits %s light mode at :root for its standalone entry',
-    (type) => {
-      const css = generateThemeVariablesCSS(type, true);
-      expect(css).toContain(`:root, .${type}, .figma-light .${type}`);
-      const lightBlock = css.split(`\n\n`)[2];
-      expect(lightBlock).toContain(':root');
-    },
-  );
+  it.each(['figjam', 'devmode', 'slides'] as const)('emits %s light mode at :root for its standalone entry', (type) => {
+    const css = generateThemeVariablesCSS(type, true);
+    expect(css).toContain(`:root, .${type}, .figma-light .${type}`);
+    const lightBlock = css.split(`\n\n`)[2];
+    expect(lightBlock).toContain(':root');
+  });
 
   it('keeps :root only on figma light inside index.css', () => {
     const indexCss = readFileSync(new URL('../../src/css/index.css', import.meta.url), 'utf8');
-    const figjamThemeCss = readFileSync(
-      new URL('../../src/css/figjam-theme.css', import.meta.url),
-      'utf8',
-    );
+    const figjamThemeCss = readFileSync(new URL('../../src/css/figjam-theme.css', import.meta.url), 'utf8');
     expect(indexCss).not.toContain(':root');
     expect(figjamThemeCss).not.toContain(':root');
   });

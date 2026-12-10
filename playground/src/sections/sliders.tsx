@@ -1,12 +1,6 @@
 import { useState } from 'react';
 
-import {
-  Slider,
-  SliderRoot,
-  SliderRange,
-  SliderThumb,
-  SliderTrack,
-} from '@thinkbuff/figma-react/slider';
+import { Slider, SliderRoot, SliderRange, SliderThumb, SliderTrack } from '@thinkbuff/figma-react/slider';
 import { Swatch } from '@thinkbuff/figma-react/swatch';
 import { Tooltip } from '@thinkbuff/figma-react/tooltip';
 
@@ -16,6 +10,7 @@ type SliderProps = React.ComponentPropsWithRef<typeof Slider>;
 
 function SliderDemo(props: SliderProps) {
   const [value, setValue] = useState(props.defaultValue ?? props.value ?? [50]);
+
   return (
     <div className={props.orientation === 'vertical' ? 'h-full' : 'w-52'}>
       <Slider

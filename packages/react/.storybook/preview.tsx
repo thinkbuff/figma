@@ -27,9 +27,11 @@ function setTheme(theme: Theme) {
 }
 
 const preview: Preview = {
+  initialGlobals: {
+    theme: 'figma-light',
+  },
   globalTypes: {
     theme: {
-      defaultValue: 'figma-light',
       toolbar: {
         icon: 'mirror',
         items: [...themes],
@@ -57,6 +59,7 @@ const preview: Preview = {
     (Story, context) => {
       const { theme } = context.globals;
       setTheme(theme);
+
       return <Story />;
     },
   ],

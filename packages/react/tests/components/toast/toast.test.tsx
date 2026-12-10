@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
 
 import { toast } from '~/components/toast/toast';
 import { Toaster } from '~/components/toast/toaster';
@@ -54,6 +55,9 @@ describe('Toast', () => {
     // rail cells: action in the top cell, dismiss in the bottom cell
     await expect.element(action).toHaveAttribute('data-action');
     await expect.element(dismiss).toHaveAttribute('data-cancel');
+
+    const content = page.getByText('Short descriptive message').element().closest('[data-content]') as HTMLElement;
+    expect(getComputedStyle(content).gridRowEnd).toBe('3');
 
     await action.click();
     expect(onAction).toHaveBeenCalled();

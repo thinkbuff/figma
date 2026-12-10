@@ -21,9 +21,7 @@ function Button({ className, variant, size, icon, children, ref, ...props }: But
       className={addClassName(className, buttonVariants({ variant, size, icon: icon != null }))}
       {...props}
     >
-      {icon ? (
-        <span className="flex size-6 shrink-0 items-center justify-center">{icon}</span>
-      ) : null}
+      {icon ? <span className="flex size-6 shrink-0 items-center justify-center">{icon}</span> : null}
       {children}
     </BaseButton>
   );

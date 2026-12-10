@@ -36,6 +36,7 @@ const meta: Meta = {
   render: function Render(args) {
     const { open: _, modal, ...props } = args;
     const [{ open }, updateArgs] = useArgs();
+
     return (
       <Dialog.Root
         modal={modal}
@@ -48,8 +49,10 @@ const meta: Meta = {
             target.closest('[data-sonner-toast]')
           ) {
             eventDetails.cancel();
+
             return;
           }
+
           updateArgs({ open: value });
         }}
       >

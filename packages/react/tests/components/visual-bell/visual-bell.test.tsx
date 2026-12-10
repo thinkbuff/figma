@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
 
 import { VisualBell } from '~/components/visual-bell';
 
@@ -29,9 +30,7 @@ describe('VisualBell', () => {
   it('renders a leading icon in the label', async () => {
     const { container } = await render(
       <VisualBell.Root>
-        <VisualBell.Label icon={<span data-testid="bell-icon" />}>
-          Spotlight on Tim
-        </VisualBell.Label>
+        <VisualBell.Label icon={<span data-testid="bell-icon" />}>Spotlight on Tim</VisualBell.Label>
       </VisualBell.Root>,
     );
     expect(container.querySelector('[data-testid="bell-icon"]')).not.toBeNull();

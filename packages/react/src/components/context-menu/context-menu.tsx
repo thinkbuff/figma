@@ -3,7 +3,7 @@ import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu
 import { CheckmarkIcon, ChevronRightIcon, CircleIcon } from '~/icons';
 import { addClassName, useControllableState } from '~/utils';
 
-import { ItemBadge, ItemCheck, ItemShortcut } from '../dropdown-menu/dropdown-menu';
+import { DropdownMenu } from '../dropdown-menu';
 import {
   menuContentClassName,
   menuItemClassName,
@@ -11,7 +11,9 @@ import {
   menuLabelClassName,
   menuSeparatorClassName,
 } from '../menu/menu-classes';
-import { Switch } from '../switch/switch';
+import { Switch } from '../switch';
+
+const { ItemBadge, ItemCheck, ItemShortcut } = DropdownMenu;
 
 type PositionerProps = React.ComponentPropsWithRef<typeof ContextMenuPrimitive.Positioner>;
 
@@ -69,9 +71,7 @@ function ContextMenuSubTrigger({
 
 ContextMenuSubTrigger.displayName = 'ContextMenuSubTrigger';
 
-interface ContextMenuContentProps extends React.ComponentPropsWithRef<
-  typeof ContextMenuPrimitive.Popup
-> {
+interface ContextMenuContentProps extends React.ComponentPropsWithRef<typeof ContextMenuPrimitive.Popup> {
   container?: PortalContainer;
   side?: PositionerProps['side'];
   align?: PositionerProps['align'];
@@ -87,7 +87,7 @@ function ContextMenuPopup({
   align,
   sideOffset,
   alignOffset,
-  collisionPadding,
+  collisionPadding = 8,
   ref,
   ...props
 }: ContextMenuContentProps) {
@@ -135,11 +135,7 @@ function ContextMenuContent({ className, sideOffset = 4, ...props }: ContextMenu
 
 ContextMenuContent.displayName = 'ContextMenuContent';
 
-function ContextMenuItem({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof ContextMenuPrimitive.Item>) {
+function ContextMenuItem({ className, ref, ...props }: React.ComponentPropsWithRef<typeof ContextMenuPrimitive.Item>) {
   return (
     <ContextMenuPrimitive.Item
       ref={ref}

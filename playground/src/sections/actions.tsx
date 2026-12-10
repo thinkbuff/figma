@@ -13,11 +13,7 @@ import {
 import { ActionIcon } from '@thinkbuff/figma-react/action-icon';
 import { ActionIconSplit } from '@thinkbuff/figma-react/action-icon-split';
 import { Button } from '@thinkbuff/figma-react/button';
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-  SegmentedControlText,
-} from '@thinkbuff/figma-react/segmented-control';
+import { SegmentedControl, SegmentedControlItem, SegmentedControlText } from '@thinkbuff/figma-react/segmented-control';
 import { Tabs } from '@thinkbuff/figma-react/tabs';
 import { Toggle } from '@thinkbuff/figma-react/toggle';
 import { ToggleGroup, ToggleGroupItem, ToggleGroupText } from '@thinkbuff/figma-react/toggle-group';

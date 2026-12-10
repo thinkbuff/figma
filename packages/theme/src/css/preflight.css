@@ -1,5 +1,7 @@
 
-* {
+*,
+::before,
+::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -20,7 +22,7 @@ body {
   padding: 0;
   color: var(--figma-color-text);
   background-color: var(--figma-color-bg);
-  font-family: "Inter", "Helvetica", sans-serif;
+  font-family: var(--figma-font-family-default);
   line-height: 16px;
   font-weight: 400;
 }
@@ -72,6 +74,13 @@ textarea {
   cursor: default;
   font: inherit;
   outline: 0;
+}
+
+/* Zero-specificity keyboard focus fallback so resetting outline above does not
+   strip focus visibility from native controls; component utilities win cleanly. */
+:where(button, input, textarea, select, a):focus-visible {
+  outline: 1px solid var(--figma-color-border-selected);
+  outline-offset: -1px;
 }
 
 svg {

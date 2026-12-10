@@ -2,13 +2,9 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
-import {
-  importColorFile,
-  importSizingFile,
-  importTypographyFile,
-} from '../scripts/tokens-import.ts';
+import { importColorFile, importSizingFile, importTypographyFile } from '../scripts/tokens-import.ts';
 
 const fixtures = fileURLToPath(new URL('./fixtures/import', import.meta.url));
 

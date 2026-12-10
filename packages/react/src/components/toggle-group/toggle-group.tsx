@@ -18,14 +18,7 @@ interface ToggleGroupItemProps extends React.ComponentPropsWithRef<typeof BaseTo
  * - [Docs](https://base-ui.com/react/components/toggle-group)
  * - [API Reference](https://base-ui.com/react/components/toggle-group#api)
  */
-function ToggleGroup({
-  className,
-  children,
-  disabled,
-  fullWidth,
-  ref,
-  ...props
-}: ToggleGroupProps) {
+function ToggleGroup({ className, children, disabled, fullWidth, ref, ...props }: ToggleGroupProps) {
   return (
     <BaseToggleGroup
       ref={ref}

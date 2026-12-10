@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { buttonVariants } from '~/components/button/button-variants';
 
@@ -14,9 +14,7 @@ describe('buttonVariants', () => {
   it('applies per-variant classes', () => {
     expect(buttonVariants({ variant: 'secondary' })).toContain('outline-figma-bordertranslucent');
     expect(buttonVariants({ variant: 'destructive' })).toContain('bg-figma-danger');
-    expect(buttonVariants({ variant: 'secondary-destructive' })).toContain(
-      'outline-figma-border-danger',
-    );
+    expect(buttonVariants({ variant: 'secondary-destructive' })).toContain('outline-figma-border-danger');
     expect(buttonVariants({ variant: 'inverse' })).toContain('bg-figma-inverse');
     expect(buttonVariants({ variant: 'success' })).toContain('bg-figma-success');
     expect(buttonVariants({ variant: 'figjam' })).toContain('bg-figma-figjam');
@@ -31,6 +29,7 @@ describe('buttonVariants', () => {
     for (const variant of ['primary', 'destructive', 'success', 'figjam', 'inverse'] as const) {
       expect(buttonVariants({ variant })).toContain('shadow-figma-focus-inset');
     }
+
     for (const variant of ['secondary', 'ghost', 'link'] as const) {
       expect(buttonVariants({ variant })).not.toContain('shadow-figma-focus-inset');
     }

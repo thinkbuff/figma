@@ -2,9 +2,7 @@ import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
 
 import { addClassName } from '~/utils';
 
-interface ScrollBarProps extends React.ComponentPropsWithRef<
-  typeof ScrollAreaPrimitive.Scrollbar
-> {}
+interface ScrollBarProps extends React.ComponentPropsWithRef<typeof ScrollAreaPrimitive.Scrollbar> {}
 
 function ScrollBar({ className, orientation = 'vertical', ref, ...props }: ScrollBarProps) {
   return (

@@ -62,8 +62,7 @@ function Scrubber(props: ScrubberProps) {
   const scrubTargetsRef = context?.scrubTargetsRef;
   const contextDisabled = context?.disabled;
   const setRootScrubbing = context?.setScrubbing;
-  const shouldRenderCursor =
-    isScrubbing && !isTouchInput && !isPointerLockDenied && !isWebKitBrowser();
+  const shouldRenderCursor = isScrubbing && !isTouchInput && !isPointerLockDenied && !isWebKitBrowser();
 
   const setScrubbingState = React.useCallback(
     (scrubbing: boolean, event: PointerEvent) => {
@@ -119,13 +118,7 @@ function Scrubber(props: ScrubberProps) {
     const scrubTarget = getScrubTarget(scrubTargetsRef?.current, scrubberRef.current);
     const isMainButton = event.button === 0;
 
-    if (
-      event.defaultPrevented ||
-      !isMainButton ||
-      contextDisabled ||
-      !scrubTarget ||
-      scrubTarget.disabled
-    ) {
+    if (event.defaultPrevented || !isMainButton || contextDisabled || !scrubTarget || scrubTarget.disabled) {
       return;
     }
 
@@ -179,10 +172,7 @@ function Scrubber(props: ScrubberProps) {
         cumulativeDeltaRef.current = 0;
         didMoveRef.current = true;
 
-        const activeScrubTarget = getScrubTarget(
-          activeScrubTargetsRef.current,
-          scrubberRef.current,
-        );
+        const activeScrubTarget = getScrubTarget(activeScrubTargetsRef.current, scrubberRef.current);
         if (movementX !== 0 && activeScrubTarget && !activeScrubTarget.disabled) {
           activeScrubTarget.scrub(movementX, event);
         }
@@ -194,6 +184,7 @@ function Scrubber(props: ScrubberProps) {
       if (typeof ownerDocument?.exitPointerLock === 'function') {
         ownerDocument.exitPointerLock();
       }
+
       isScrubbingRef.current = false;
       setScrubbingState(false, event);
       dispatchClickIfNeeded(pointerDownTargetRef.current, scrubberRef.current, didMoveRef.current);
@@ -209,14 +200,7 @@ function Scrubber(props: ScrubberProps) {
       ownerWindow.removeEventListener('pointermove', handlePointerMove, true);
       ownerWindow.removeEventListener('pointerup', handlePointerUp, true);
     };
-  }, [
-    contextDisabled,
-    isScrubbing,
-    pixelSensitivity,
-    scrubTargetsRef,
-    setScrubbingState,
-    updateCursorPosition,
-  ]);
+  }, [contextDisabled, isScrubbing, pixelSensitivity, scrubTargetsRef, setScrubbingState, updateCursorPosition]);
 
   React.useEffect(() => {
     const scrubber = scrubberRef.current;
@@ -243,6 +227,7 @@ function Scrubber(props: ScrubberProps) {
     userSelect: 'none',
     ...style,
   };
+
   return (
     <span
       ref={composedRef}
@@ -288,15 +273,13 @@ function Scrubber(props: ScrubberProps) {
   );
 }
 
-function requestPointerLock(
-  element: HTMLElement | null,
-  setPointerLockDenied: (denied: boolean) => void,
-) {
+function requestPointerLock(element: HTMLElement | null, setPointerLockDenied: (denied: boolean) => void) {
   const ownerDocument = getOwnerDocument(element);
   const body = ownerDocument?.body;
 
   if (!body || !body.requestPointerLock) {
     setPointerLockDenied(true);
+
     return;
   }
 
@@ -310,10 +293,7 @@ function requestPointerLock(
   }
 }
 
-function getScrubTarget(
-  targets: ValueFieldScrubTarget[] | undefined,
-  scrubber: HTMLElement | null,
-) {
+function getScrubTarget(targets: ValueFieldScrubTarget[] | undefined, scrubber: HTMLElement | null) {
   if (!targets || targets.length === 0) {
     return null;
   }
@@ -323,9 +303,7 @@ function getScrubTarget(
   }
 
   const root = scrubber.closest('label');
-  const scopedTargets = root
-    ? targets.filter((target) => target.inputRef.current?.closest('label') === root)
-    : targets;
+  const scopedTargets = root ? targets.filter((target) => target.inputRef.current?.closest('label') === root) : targets;
 
   return getNextScrubTarget(scopedTargets, scrubber) ?? scopedTargets[0] ?? null;
 }
@@ -334,18 +312,13 @@ function getNextScrubTarget(targets: ValueFieldScrubTarget[], scrubber: HTMLElem
   return (
     targets.find((target) => {
       const input = target.inputRef.current;
-      return input
-        ? (scrubber.compareDocumentPosition(input) & DOCUMENT_POSITION_FOLLOWING) !== 0
-        : false;
+
+      return input ? (scrubber.compareDocumentPosition(input) & DOCUMENT_POSITION_FOLLOWING) !== 0 : false;
     }) ?? null
   );
 }
 
-function dispatchClickIfNeeded(
-  target: EventTarget | null,
-  element: HTMLElement | null,
-  didMove: boolean,
-) {
+function dispatchClickIfNeeded(target: EventTarget | null, element: HTMLElement | null, didMove: boolean) {
   if (didMove || !target) {
     return;
   }
@@ -362,11 +335,7 @@ function updateCursorTransform(cursor: HTMLElement, coordinates: PointerCoordina
   cursor.style.transform = `translate3d(${coordinates.x}px,${coordinates.y}px,0)`;
 }
 
-function wrapCursorCoordinates(
-  coordinates: PointerCoordinates,
-  bounds: ViewportBounds,
-  cursor: HTMLElement,
-) {
+function wrapCursorCoordinates(coordinates: PointerCoordinates, bounds: ViewportBounds, cursor: HTMLElement) {
   const nextCoordinates = { ...coordinates };
   const halfWidth = cursor.offsetWidth / 2;
   const halfHeight = cursor.offsetHeight / 2;
@@ -386,10 +355,7 @@ function wrapCursorCoordinates(
   return nextCoordinates;
 }
 
-function getViewportBounds(
-  teleportDistance: number | undefined,
-  element: HTMLElement,
-): ViewportBounds {
+function getViewportBounds(teleportDistance: number | undefined, element: HTMLElement): ViewportBounds {
   const rect = element.getBoundingClientRect();
 
   if (teleportDistance !== undefined) {
@@ -435,6 +401,7 @@ function getOwnerDocument(element: HTMLElement | null) {
 
 function getOwnerWindow(element: HTMLElement | null) {
   const ownerDocument = getOwnerDocument(element);
+
   return ownerDocument?.defaultView ?? null;
 }
 

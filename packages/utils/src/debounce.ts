@@ -1,9 +1,6 @@
 type DebouncedFunction<T extends any[]> = (...args: T) => void;
 
-export function debounce<T extends any[]>(
-  func: DebouncedFunction<T>,
-  delay: number,
-): DebouncedFunction<T> {
+export function debounce<T extends any[]>(func: DebouncedFunction<T>, delay: number): DebouncedFunction<T> {
   let timer: number;
 
   return function debounced(...args: T) {

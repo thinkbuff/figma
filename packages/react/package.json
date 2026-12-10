@@ -50,15 +50,21 @@
       "types": "./dist/utils/index.d.mts",
       "import": "./dist/utils/index.mjs"
     },
+    "./icons": {
+      "types": "./dist/icons/index.d.mts",
+      "import": "./dist/icons/index.mjs"
+    },
     "./components": {
       "types": "./dist/components/index.d.mts",
       "import": "./dist/components/index.mjs"
     },
+    "./menu": null,
     "./*": {
       "types": "./dist/components/*/index.d.mts",
       "import": "./dist/components/*/index.mjs"
     },
-    "./styles.css": "./styles.css"
+    "./styles.css": "./styles.css",
+    "./styles-base.css": "./styles-base.css"
   },
   "publishConfig": {
     "access": "public"
@@ -94,7 +100,6 @@
     "@vitejs/plugin-react": "catalog:react",
     "@vitest/browser": "catalog:test",
     "@vitest/browser-playwright": "catalog:test",
-    "glob": "catalog:toolchain",
     "playwright": "catalog:test",
     "react": "catalog:react",
     "react-dom": "catalog:react",

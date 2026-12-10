@@ -63,9 +63,7 @@ export const Spotlight: Story = {
           key={color}
           color={color}
         >
-          <VisualBell.Label icon={<DrawIcon size="6" />}>
-            Spotlight on Tim Van Damme
-          </VisualBell.Label>
+          <VisualBell.Label icon={<DrawIcon size="6" />}>Spotlight on Tim Van Damme</VisualBell.Label>
           <VisualBell.Actions>
             <VisualBell.Action>Follow</VisualBell.Action>
           </VisualBell.Actions>

@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
+import { page } from 'vite-plus/test/browser';
+
 import { render } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
 
 import { Separator } from '~/components/separator/separator';
 
@@ -25,9 +26,7 @@ describe('Separator', () => {
       />,
     );
 
-    await expect
-      .element(page.getByRole('separator'))
-      .toHaveAttribute('aria-orientation', 'vertical');
+    await expect.element(page.getByRole('separator')).toHaveAttribute('aria-orientation', 'vertical');
   });
 
   it('reports horizontal orientation', async () => {

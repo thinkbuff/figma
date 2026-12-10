@@ -42,13 +42,9 @@ function Field({
             : 'outline-transparent',
       )}
     >
-      <span className="w-4 shrink-0 text-center text-figma-body-medium text-figma-secondary">
-        X
-      </span>
+      <span className="w-4 shrink-0 text-center text-figma-body-medium text-figma-secondary">X</span>
       {children}
-      <LinkBrokenIcon
-        className={cn('ml-auto size-4 shrink-0 icon-figma', !detach && 'invisible')}
-      />
+      <LinkBrokenIcon className={cn('ml-auto size-4 shrink-0 icon-figma', !detach && 'invisible')} />
     </div>
   );
 }

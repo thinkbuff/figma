@@ -1,6 +1,6 @@
 import { useControllableState } from '~/utils';
 
-import { ToggleGroup, ToggleGroupItem, ToggleGroupText } from '../toggle-group/toggle-group';
+import { ToggleGroup, ToggleGroupItem, ToggleGroupText } from '../toggle-group';
 
 interface SegmentedControlProps extends Omit<
   React.ComponentPropsWithRef<typeof ToggleGroup>,

@@ -10,11 +10,7 @@ const DialogPortal = DialogPrimitive.Portal;
 
 const DialogClose = DialogPrimitive.Close;
 
-function DialogOverlay({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof DialogPrimitive.Backdrop>) {
+function DialogOverlay({ className, ref, ...props }: React.ComponentPropsWithRef<typeof DialogPrimitive.Backdrop>) {
   return (
     <DialogPrimitive.Backdrop
       ref={ref}
@@ -53,14 +49,7 @@ interface DialogContentProps extends React.ComponentPropsWithRef<typeof DialogPr
  * - [Docs](https://base-ui.com/react/components/dialog)
  * - [API Reference](https://base-ui.com/react/components/dialog#api-reference)
  */
-function DialogContent({
-  className,
-  container,
-  size,
-  placement,
-  ref,
-  ...props
-}: DialogContentProps) {
+function DialogContent({ className, container, size, placement, ref, ...props }: DialogContentProps) {
   return (
     <DialogPortal container={container}>
       <DialogOverlay />
@@ -95,15 +84,7 @@ function DialogHeader({ className, children, ref, ...props }: React.ComponentPro
   return (
     <div
       ref={ref}
-      className={cn(
-        'flex',
-        'h-10',
-        'items-center',
-        'px-2',
-        'border-b',
-        'border-figma-border',
-        className,
-      )}
+      className={cn('flex', 'h-10', 'items-center', 'px-2', 'border-b', 'border-figma-border', className)}
       {...props}
     >
       {children}
@@ -129,15 +110,7 @@ function DialogFooter({ className, children, ref, ...props }: React.ComponentPro
   return (
     <div
       ref={ref}
-      className={cn(
-        'flex',
-        'h-10',
-        'items-center',
-        'px-2',
-        'border-t',
-        'border-figma-border',
-        className,
-      )}
+      className={cn('flex', 'h-10', 'items-center', 'px-2', 'border-t', 'border-figma-border', className)}
       {...props}
     >
       {children}
@@ -147,20 +120,11 @@ function DialogFooter({ className, children, ref, ...props }: React.ComponentPro
 
 DialogFooter.displayName = 'DialogFooter';
 
-function DialogTitle({
-  className,
-  ref,
-  ...props
-}: React.ComponentPropsWithRef<typeof DialogPrimitive.Title>) {
+function DialogTitle({ className, ref, ...props }: React.ComponentPropsWithRef<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
       ref={ref}
-      className={addClassName(
-        className,
-        'text-figma',
-        'text-figma-body-medium',
-        'font-figma-strong',
-      )}
+      className={addClassName(className, 'text-figma', 'text-figma-body-medium', 'font-figma-strong')}
       {...props}
     />
   );

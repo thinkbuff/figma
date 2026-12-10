@@ -1,13 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import {
-  cpSync,
-  createReadStream,
-  existsSync,
-  mkdirSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from 'node:fs';
+import { cpSync, createReadStream, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 
@@ -23,15 +15,16 @@ const command = process.argv[2];
 if (command === 'build' || command === 'preview') {
   build();
 }
+
 if (command === 'preview' || command === 'serve') {
   serve();
 } else if (command !== 'build') {
-  console.error('usage: tsx scripts/pages.ts <build|preview|serve>');
+  console.error('usage: vpx scripts/pages.ts <build|preview|serve>');
   process.exit(1);
 }
 
 function build() {
-  run('pnpm', ['build']);
+  run('pnpm', ['-F', 'playground...', 'build']);
   rmSync(site, { recursive: true, force: true });
   mkdirSync(app, { recursive: true });
   run('pnpm', [
@@ -86,24 +79,33 @@ function serve() {
     const url = decodeURIComponent((req.url ?? '/').split('?')[0]);
     if (url === '/') {
       res.writeHead(302, { location: '/figma/' }).end();
+
       return;
     }
+
     let file = path.normalize(path.join(site, url));
     if (file !== site && !file.startsWith(site + path.sep)) {
       res.writeHead(403).end();
+
       return;
     }
+
     if (existsSync(file) && statSync(file).isDirectory()) {
       if (!url.endsWith('/')) {
         res.writeHead(301, { location: `${url}/` }).end();
+
         return;
       }
+
       file = path.join(file, 'index.html');
     }
+
     if (!existsSync(file) || !statSync(file).isFile()) {
       res.writeHead(404).end('not found');
+
       return;
     }
+
     res.writeHead(200, { 'content-type': MIME[path.extname(file)] ?? 'application/octet-stream' });
     createReadStream(file).pipe(res);
   }).listen(port, () => {

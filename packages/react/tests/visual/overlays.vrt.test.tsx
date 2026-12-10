@@ -1,15 +1,16 @@
-import { composeStory } from '@storybook/react-vite';
-import { describe, expect, it } from 'vitest';
-import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
+import { describe, expect, it } from 'vite-plus/test';
+import { page, userEvent } from 'vite-plus/test/browser';
 
-import * as alertDialogStories from '../../src/components/alert-dialog/alert-dialog.stories';
-import * as dialogStories from '../../src/components/dialog/dialog.stories';
-import * as dropdownMenuStories from '../../src/components/dropdown-menu/dropdown-menu.stories';
-import * as popoverStories from '../../src/components/popover/popover.stories';
-import * as selectStories from '../../src/components/select/select.stories';
-import * as sheetStories from '../../src/components/sheet/sheet.stories';
-import * as tooltipStories from '../../src/components/tooltip/tooltip.stories';
+import { composeStory } from '@storybook/react-vite';
+import { render } from 'vitest-browser-react';
+
+import * as alertDialogStories from '~/components/alert-dialog/alert-dialog.stories';
+import * as dialogStories from '~/components/dialog/dialog.stories';
+import * as dropdownMenuStories from '~/components/dropdown-menu/dropdown-menu.stories';
+import * as popoverStories from '~/components/popover/popover.stories';
+import * as selectStories from '~/components/select/select.stories';
+import * as sheetStories from '~/components/sheet/sheet.stories';
+import * as tooltipStories from '~/components/tooltip/tooltip.stories';
 
 const themes = {
   'figma-light': ['figma-light'],
@@ -25,16 +26,10 @@ type StoryComponent = ReturnType<typeof composeStory>;
 
 // the overlay stories drive their `open` prop through useArgs, so forced-open
 // args render the open state statically — no interaction needed
-function openOverlay(
-  module: StoriesModule,
-  exportName = 'Default',
-  args: Record<string, unknown> = {},
-) {
+function openOverlay(module: StoriesModule, exportName = 'Default', args: Record<string, unknown> = {}) {
   const story = module[exportName] as { args?: Record<string, unknown> };
-  return composeStory(
-    { ...story, args: { ...story.args, ...args } } as never,
-    module.default as never,
-  );
+
+  return composeStory({ ...story, args: { ...story.args, ...args } } as never, module.default as never);
 }
 
 const overlays: Record<string, { story: StoryComponent; open: () => Promise<void> }> = {
@@ -95,14 +90,15 @@ const overlays: Record<string, { story: StoryComponent; open: () => Promise<void
           if (!popup || !popup.hasAttribute('data-open')) {
             return false;
           }
+
           if (document.querySelector('[data-starting-style],[data-ending-style]')) {
             return false;
           }
+
           const r1 = popup.getBoundingClientRect();
-          await new Promise((resolve) =>
-            requestAnimationFrame(() => requestAnimationFrame(resolve)),
-          );
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
           const r2 = popup.getBoundingClientRect();
+
           return r1.x === r2.x && r1.y === r2.y;
         })
         .toBe(true);

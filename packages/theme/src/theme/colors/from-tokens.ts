@@ -9,9 +9,7 @@ type PrefixedThemeTokenMap<T> = {
 /**
  * `<web name> → --figma-color-<web name>` (ADR 0002: runtime names, not --color-*).
  */
-export function toThemeTokenMap<T extends NormalizedColorFile>(
-  tokens: T,
-): PrefixedThemeTokenMap<T> {
+export function toThemeTokenMap<T extends NormalizedColorFile>(tokens: T): PrefixedThemeTokenMap<T> {
   return Object.fromEntries(
     Object.entries(tokens).map(([name, token]) => [`--figma-color-${name}`, token.value]),
   ) as PrefixedThemeTokenMap<T>;

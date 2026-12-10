@@ -35,33 +35,20 @@ interface ActionIconSplitProps extends React.ComponentPropsWithRef<'div'> {
  * A split icon button (UI3 `Button icon split`): a primary action on the left
  * and a chevron trigger on the right for alternate options.
  */
-function ActionIconSplit({
-  className,
-  render,
-  size = 'small',
-  disabled,
-  ref,
-  ...props
-}: ActionIconSplitProps) {
+function ActionIconSplit({ className, render, size = 'small', disabled, ref, ...props }: ActionIconSplitProps) {
   return (
     <ActionIconSplitContext.Provider value={{ size, disabled }}>
       {useRender({
         render,
         defaultTagName: 'div',
         ref,
-        props: mergeProps<'div'>(
-          { className: cn('inline-flex shrink-0 gap-px rounded-figma-md', className) },
-          props,
-        ),
+        props: mergeProps<'div'>({ className: cn('inline-flex shrink-0 gap-px rounded-figma-md', className) }, props),
       })}
     </ActionIconSplitContext.Provider>
   );
 }
 
-interface ActionIconSplitHalfProps extends Omit<
-  React.ComponentPropsWithRef<'button'>,
-  'color' | 'disabled'
-> {
+interface ActionIconSplitHalfProps extends Omit<React.ComponentPropsWithRef<'button'>, 'color' | 'disabled'> {
   /**
    * Change the default rendered element to the one passed, merging their props and behavior.
    *
@@ -112,12 +99,7 @@ function ActionIconSplitHalf({
           'transition-colors',
           'focus:not-focus-visible:outline-0 focus:not-focus-visible:outline-transparent',
           disabled
-            ? [
-                'cursor-not-allowed',
-                'icon-figma-disabled',
-                'text-figma-icon-disabled',
-                'fill-figma-icon-disabled',
-              ]
+            ? ['cursor-not-allowed', 'icon-figma-disabled', 'text-figma-icon-disabled', 'fill-figma-icon-disabled']
             : [
                 'hover:bg-figma-bghovertransparent',
                 'active:bg-figma-bgtransparent-secondary-hover',
@@ -145,10 +127,7 @@ function ActionIconSplitButton(props: ActionIconSplitHalfProps) {
   );
 }
 
-function ActionIconSplitChevron({
-  children = <ChevronDownIcon size="4" />,
-  ...props
-}: ActionIconSplitHalfProps) {
+function ActionIconSplitChevron({ children = <ChevronDownIcon size="4" />, ...props }: ActionIconSplitHalfProps) {
   return (
     <ActionIconSplitHalf
       rounded="r"
@@ -164,10 +143,6 @@ ActionIconSplit.displayName = 'ActionIconSplit';
 ActionIconSplitButton.displayName = 'ActionIconSplitButton';
 ActionIconSplitChevron.displayName = 'ActionIconSplitChevron';
 
-export {
-  ActionIconSplit as Root,
-  ActionIconSplitButton as Button,
-  ActionIconSplitChevron as Chevron,
-};
+export { ActionIconSplit as Root, ActionIconSplitButton as Button, ActionIconSplitChevron as Chevron };
 
 export type { ActionIconSplitProps, ActionIconSplitHalfProps };
